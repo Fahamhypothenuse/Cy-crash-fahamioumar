@@ -1,0 +1,47 @@
+
+#include <stdio.h>
+#include <string.h>
+#include "year_data.h"
+#include "age_data.h"
+
+int main(int argc, char *argv[]){
+
+    if(argc != 3){
+        printf("Erreur : nombre d'arguments incorrect.\n");
+        return 1;
+    }
+
+    printf("Mode choisi : %s\n", argv[1]);
+    printf("Fichier choisi : %s\n", argv[2]);
+
+    if(strcmp(argv[1], "YEAR_DATA") == 0){
+
+        StatAnnee statistiques[NB_ANNEES];
+
+        initialiserStats(statistiques);
+
+        if(chargerYearData(argv[2], statistiques) != 0){
+            return 1;
+        }
+
+        menuYearData(statistiques);
+    }
+
+    else if(strcmp(argv[1], "AGE_DATA") == 0){
+
+        ChainonAge *liste = chargerAgeData(argv[2]);
+
+        menuAgeData(liste);
+
+        libererListeAge(liste);
+    }
+
+    else{
+        printf("Erreur : mode de traitement inconnu.\n");
+        return 1;
+    }
+
+    printf("FIN DU PROGRAMME.\n");
+
+    return 0;
+}

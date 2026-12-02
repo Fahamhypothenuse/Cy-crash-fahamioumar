@@ -1,0 +1,232 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include "year_data.h"
+
+
+void initialiserStats(StatAnnee tab[NB_ANNEES]){
+
+    for (int i = 0; i < NB_ANNEES; i++) {
+        tab[i].nb_accidents = 0;
+        tab[i].nb_indemnes = 0;
+        tab[i].nb_morts = 0;
+        tab[i].nb_blesses_graves = 0;
+        tab[i].nb_blesses_legers = 0;
+    }
+}
+
+void afficherStatsAnnee(StatAnnee tab[NB_ANNEES], int annee){
+
+    if (annee < 2005 || annee > 2024){
+        printf("Annee invalide.\n");
+        return;
+    }
+
+    int indice = annee - 2005;
+
+    printf("\nStatistiques pour l'annee %d\n", annee);
+
+    printf("Nombre total d'accidents : %d\n", tab[indice].nb_accidents);
+
+    printf("Nombre d'indemnes : %d\n", tab[indice].nb_indemnes);
+
+    printf("Nombres de morts : %d\n", tab[indice].nb_morts);
+
+    printf("Nombres de blesses graves : %d\n", tab[indice].nb_blesses_graves);
+
+    printf("Nombres de blesses legers : %d\n", tab[indice].nb_blesses_legers);
+
+
+}
+
+void menuYearData(StatAnnee tab[NB_ANNEES]) {
+    int annee;
+    int choix = 1;
+
+    while (choix == 1) {
+
+        printf("\n Quelle annee voulez vous regarder ?");
+        scanf("%d", &annee);
+
+        afficherStatsAnnee(tab, annee);
+
+        printf("\nVoulez vous regarder une autre annee ?\n");
+        printf("1 - Oui\n");
+        printf("0 - Non\n");
+        scanf("%d", &choix);
+    }
+}
+
+void fusion(Accident *tab, int debut, int milieu, int fin){
+
+    int i = debut;
+    int j = milieu + 1;
+    int k = 0;
+
+    Accident *tmp = malloc((fin - debut + 1) * sizeof(Accident));
+
+    if(tmp == NULL){
+        printf("Erreur allocation memoire.\n");
+        exit(1);
+    }
+
+    while(i <= milieu && j <= fin){
+
+        if(tab[i].annee < tab[j].annee ||
+          (tab[i].annee == tab[j].annee &&
+           tab[i].id_accident <= tab[j].id_accident)){
+
+            tmp[k] = tab[i];
+            i++;
+        }
+        else{
+            tmp[k] = tab[j];
+            j++;
+        }
+
+        k++;
+    }
+
+    while(i <= milieu){
+        tmp[k] = tab[i];
+        i++;
+        k++;
+    }
+
+    while(j <= fin){
+        tmp[k] = tab[j];
+        j++;
+        k++;
+    }
+
+    for(i = 0; i < k; i++){
+        tab[debut + i] = tmp[i];
+    }
+
+    free(tmp);
+}
+    
+void triFusion(Accident *tab, int debut, int fin){
+
+    if(debut < fin){
+
+        int milieu = (debut + fin) / 2;
+
+        triFusion(tab, debut, milieu);
+
+        triFusion(tab, milieu + 1, fin);
+
+        fusion(tab, debut, milieu, fin);
+    }
+}
+int chargerYearData(char *nom_fichier, StatAnnee statistiques[NB_ANNEES]){
+FILE *fichier = fopen(nom_fichier, "r");
+
+    if (fichier == NULL){
+        printf("Erreur :  impossible d'ouvrir le fichier.\n");
+        return 1;
+    }
+
+    printf("Fichier ouvert avec succes !\n");
+    
+
+    char ligne[1024];
+
+    fgets(ligne, sizeof(ligne), fichier);
+
+    
+    int capacite = 1024;
+    int nb = 0;
+
+    Accident *accidents = malloc(capacite * sizeof(Accident));
+    if (accidents == NULL){
+        printf("Erreur d'allocation memoire. \n");
+        fclose(fichier);
+        return 1;
+    }
+    while (fgets(ligne, sizeof(ligne), fichier) != NULL){
+
+        int annee;
+        int id_accident;
+        int id_vehicule;
+        int position;
+        int type_usager;
+        int gravite;
+        int genre;
+        int annee_naissance;
+        int motif;
+
+
+        if(sscanf(ligne, "%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee, &id_accident, &id_vehicule, &position, &type_usager, &gravite, &genre, &annee_naissance, &motif) != 9){
+
+            printf("Erreur de lecture : %s\n",ligne);
+            fclose(fichier);
+            return 1;
+        }
+
+        if (annee < 2005 || annee > 2024){
+            printf("Erreur : annee invalide.\n");
+            fclose(fichier);
+            return 1;
+        }
+
+        int indice = annee - 2005;
+
+        
+
+        if(nb == capacite){
+            capacite = capacite * 2;
+            Accident *tmp = realloc(accidents, capacite * sizeof(Accident));
+            if(tmp == NULL){
+                printf("Erreur allocation memoire. \n");
+                free(accidents);
+                fclose(fichier);
+                return 1;
+            }
+
+            accidents = tmp;
+        }
+        accidents[nb].annee = annee;
+        accidents[nb].id_accident = id_accident;
+
+        nb++;
+        
+        if (gravite == 1){
+            statistiques[indice].nb_indemnes++;
+        }
+
+        else if (gravite == 2){
+            statistiques[indice].nb_morts++;
+        }
+
+        else if (gravite == 3){
+            statistiques[indice].nb_blesses_graves++;
+        }
+
+        else if (gravite == 4){
+            statistiques[indice].nb_blesses_legers++;
+        }
+    }
+
+    fclose(fichier);
+
+triFusion(accidents, 0, nb - 1);
+
+for (int i = 0; i < nb; i++)
+{
+    if (i == 0 ||
+        accidents[i].annee != accidents[i-1].annee ||
+        accidents[i].id_accident != accidents[i-1].id_accident)
+    {
+        int indice = accidents[i].annee - 2005;
+        statistiques[indice].nb_accidents++;
+    }
+}
+
+free(accidents);
+
+    printf("Lecture finie !\n");
+    return 0;
+}
+    
+    
+    
