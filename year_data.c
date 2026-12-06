@@ -38,23 +38,39 @@ void afficherStatsAnnee(StatAnnee tab[NB_ANNEES], int annee){
 
 }
 
-void menuYearData(StatAnnee tab[NB_ANNEES]) {
+
+void menuYearData(StatAnnee tab[NB_ANNEES]){
+
     int annee;
     int choix = 1;
 
-    while (choix == 1) {
+    while(choix == 1){
 
-        printf("\n Quelle annee voulez vous regarder ?");
-        scanf("%d", &annee);
+        printf("\nQuelle annee voulez-vous regarder ?\n");
+
+        if(scanf("%d", &annee) != 1){
+            printf("Erreur : saisie invalide.\n");
+            return;
+        }
+
+        if(annee < 2005 || annee > 2024){
+            printf("Erreur : annee invalide.\n");
+            return;
+        }
 
         afficherStatsAnnee(tab, annee);
 
-        printf("\nVoulez vous regarder une autre annee ?\n");
+        printf("\nVoulez-vous regarder une autre annee ?\n");
         printf("1 - Oui\n");
         printf("0 - Non\n");
-        scanf("%d", &choix);
+
+        if(scanf("%d", &choix) != 1 || choix < 0 || choix > 1){
+            printf("Erreur : choix invalide.\n");
+            return;
+        }
     }
 }
+
 
 void fusion(Accident *tab, int debut, int milieu, int fin){
 
