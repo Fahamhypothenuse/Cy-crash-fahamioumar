@@ -271,9 +271,100 @@ void afficherPyramide(ChainonAge *liste, int genre, int type_usager){
     }
 }
 
+
+void afficherBarre(float pourcentage){
+
+    for(int i = 0; i < (int)(pourcentage * 5); i++){
+        printf("*");
+    }
+
+    printf(" %.2f %%", pourcentage);
+}
+
+
+// Comparaison des hommes et des femmes
+void comparerGenres(ChainonAge *liste, int type_usager){
+
+    int total = effectifTotal(liste, 1, type_usager)
+              + effectifTotal(liste, 2, type_usager);
+
+    if(total == 0){
+        printf("Aucune personne ne correspond au filtre.\n");
+        return;
+    }
+
+    printf("\n===== COMPARAISON DES GENRES =====\n");
+
+    while(liste != NULL){
+
+        float hommes = effectifAge(liste, 1, type_usager)
+                       * 100.0 / total;
+
+        float femmes = effectifAge(liste, 2, type_usager)
+                       * 100.0 / total;
+
+        printf("\n%d ans\n", liste->age);
+
+        printf("Hommes : ");
+        afficherBarre(hommes);
+
+        printf("\nFemmes : ");
+        afficherBarre(femmes);
+
+        printf("\n");
+
+        liste = liste->suivant;
+    }
+}
+
+
+// Comparaison des types d'usagers
+void comparerUsagers(ChainonAge *liste, int genre){
+
+    int total = effectifTotal(liste, genre, 1)
+              + effectifTotal(liste, genre, 2)
+              + effectifTotal(liste, genre, 3);
+
+    if(total == 0){
+        printf("Aucune personne ne correspond au filtre.\n");
+        return;
+    }
+
+    printf("\n===== COMPARAISON DES USAGERS =====\n");
+
+    while(liste != NULL){
+
+        float conducteurs = effectifAge(liste, genre, 1)
+                            * 100.0 / total;
+
+        float passagers = effectifAge(liste, genre, 2)
+                          * 100.0 / total;
+
+        float pietons = effectifAge(liste, genre, 3)
+                        * 100.0 / total;
+
+        printf("\n%d ans\n", liste->age);
+
+        printf("Conducteurs : ");
+        afficherBarre(conducteurs);
+
+        printf("\nPassagers   : ");
+        afficherBarre(passagers);
+
+        printf("\nPietons     : ");
+        afficherBarre(pietons);
+
+        printf("\n");
+
+        liste = liste->suivant;
+    }
+}
+
+
 void menuAgeData(ChainonAge *liste){
 
     int choix = 1;
+    int mode;
     int genre;
     int type_usager;
 
@@ -281,40 +372,77 @@ void menuAgeData(ChainonAge *liste){
 
         printf("\n===== AGE_DATA =====\n");
 
-        printf("\nChoisissez un genre :\n");
-        printf("0 - Tous\n");
-        printf("1 - Hommes\n");
-        printf("2 - Femmes\n");
+        printf("1 - Comparaison des genres\n");
+        printf("2 - Comparaison des types d'usagers\n");
+        printf("3 - Pyramide avec filtres\n");
 
-        if(scanf("%d", &genre) != 1 || genre < 0 || genre > 2){
-            printf("Erreur : genre invalide.\n");
+        if(scanf("%d", &mode) != 1 || mode < 1 || mode > 3){
+            printf("Erreur : mode invalide.\n");
             return;
         }
 
-        printf("\nChoisissez un type d'usager :\n");
-        printf("0 - Tous\n");
-        printf("1 - Conducteurs\n");
-        printf("2 - Passagers\n");
-        printf("3 - Pietons\n");
+        genre = 0;
+        type_usager = 0;
 
-        if(scanf("%d", &type_usager) != 1 ||
-           type_usager < 0 || type_usager > 3){
-            printf("Erreur : type d'usager invalide.\n");
-            return;
+        if(mode == 2 || mode == 3){
+
+            printf("\nChoisissez un genre :\n");
+            printf("0 - Tous\n");
+            printf("1 - Hommes\n");
+            printf("2 - Femmes\n");
+
+            if(scanf("%d", &genre) != 1 ||
+               genre < 0 || genre > 2){
+
+                printf("Erreur : genre invalide.\n");
+                return;
+            }
         }
 
-        afficherPyramide(liste, genre, type_usager);
+        if(mode == 1 || mode == 3){
+
+            printf("\nChoisissez un type d'usager :\n");
+            printf("0 - Tous\n");
+            printf("1 - Conducteurs\n");
+            printf("2 - Passagers\n");
+            printf("3 - Pietons\n");
+
+            if(scanf("%d", &type_usager) != 1 ||
+               type_usager < 0 || type_usager > 3){
+
+                printf("Erreur : type d'usager invalide.\n");
+                return;
+            }
+        }
+
+        if(mode == 1){
+
+            comparerGenres(liste, type_usager);
+        }
+
+        else if(mode == 2){
+
+            comparerUsagers(liste, genre);
+        }
+
+        else{
+
+            afficherPyramide(liste, genre, type_usager);
+        }
 
         printf("\nVoulez-vous consulter d'autres statistiques ?\n");
         printf("1 - Oui\n");
         printf("0 - Non\n");
 
-        if(scanf("%d", &choix) != 1 || choix < 0 || choix > 1){
+        if(scanf("%d", &choix) != 1 ||
+           choix < 0 || choix > 1){
+
             printf("Erreur : choix invalide.\n");
             return;
         }
     }
 }
+
 
 void libererListeAge(ChainonAge *liste){
 
