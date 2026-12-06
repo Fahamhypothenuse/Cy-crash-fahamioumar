@@ -3,11 +3,14 @@
 #include <string.h>
 #include "year_data.h"
 #include "age_data.h"
+#include "crash_data.h"
 
 int main(int argc, char *argv[]){
 
     if(argc != 3){
+
         printf("Erreur : nombre d'arguments incorrect.\n");
+
         return 1;
     }
 
@@ -36,8 +39,19 @@ int main(int argc, char *argv[]){
         libererListeAge(liste);
     }
 
+    else if(strcmp(argv[1], "CRASH_DATA") == 0){
+
+        pArbre a = chargerCrashData(argv[2]);
+
+        menuCrashData(a);
+
+        libererAVL(a);
+    }
+
     else{
+
         printf("Erreur : mode de traitement inconnu.\n");
+
         return 1;
     }
 
@@ -45,3 +59,4 @@ int main(int argc, char *argv[]){
 
     return 0;
 }
+
