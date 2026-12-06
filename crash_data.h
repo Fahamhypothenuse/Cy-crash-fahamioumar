@@ -65,4 +65,29 @@ pArbre insertionAVL(pArbre a, int annee, int id_accident, int *h);
 
 pArbre rechercheAccident(pArbre a, int annee, int id_accident);
 
+
+Vehicule *rechercheVehicule(Vehicule *liste, int id_vehicule);
+
+Vehicule *ajouterVehicule(Vehicule *liste, int id_vehicule, int motif);
+
+Victime *ajouterVictime(Victime *liste, int age, int genre, int gravite);
+
+pArbre chargerCrashData(char *nom_fichier);
+
+void afficherGenre(int genre);
+
+void afficherGravite(int gravite);
+
+void afficherMotif(int motif);
+
+void afficherAccident(pArbre a);
+
+void menuCrashData(pArbre a);
+
+void libererVictimes(Victime *liste);
+
+void libererVehicules(Vehicule *liste);
+
+void libererAVL(pArbre a);
+
 #endif
