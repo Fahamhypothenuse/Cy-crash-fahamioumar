@@ -250,3 +250,358 @@ pArbre rechercheAccident(pArbre a, int annee, int id_accident){
 
     return NULL;
 }
+
+
+// Recherche d'un vehicule
+Vehicule *rechercheVehicule(Vehicule *liste, int id_vehicule){
+
+    while(liste != NULL){
+
+        if(liste->id_vehicule == id_vehicule){
+            return liste;
+        }
+
+        liste = liste->suivant;
+    }
+
+    return NULL;
+}
+
+
+// Ajout d'un vehicule en debut de liste
+Vehicule *ajouterVehicule(Vehicule *liste, int id_vehicule, int motif){
+
+    Vehicule *p = creerVehicule(id_vehicule, motif);
+
+    p->suivant = liste;
+
+    return p;
+}
+
+
+// Ajout d'une victime en debut de liste
+Victime *ajouterVictime(Victime *liste, int age, int genre, int gravite){
+
+    Victime *p = creerVictime(age, genre, gravite);
+
+    p->suivant = liste;
+
+    return p;
+}
+
+
+// Chargement des accidents
+pArbre chargerCrashData(char *nom_fichier){
+
+    FILE *fichier = fopen(nom_fichier, "r");
+
+    if(fichier == NULL){
+        printf("Erreur ouverture du fichier.\n");
+        exit(1);
+    }
+
+    pArbre a = NULL;
+
+    char ligne[1024];
+
+    fgets(ligne, sizeof(ligne), fichier);
+
+    while(fgets(ligne, sizeof(ligne), fichier) != NULL){
+
+        int annee;
+        int id_accident;
+        int id_vehicule;
+        int position;
+        int type_usager;
+        int gravite;
+        int genre;
+        int annee_naissance;
+        int motif;
+
+        if(sscanf(ligne, "%d;%d;%d;%d;%d;%d;%d;%d;%d",
+                  &annee, &id_accident, &id_vehicule,
+                  &position, &type_usager, &gravite,
+                  &genre, &annee_naissance, &motif) != 9){
+
+            printf("Erreur de lecture : %s\n", ligne);
+            fclose(fichier);
+            exit(1);
+        }
+
+        if(annee < 2005 || annee > 2024 ||
+           id_accident < 0 || id_accident >= 100000000){
+
+            printf("Erreur : identifiant ou annee invalide.\n");
+            fclose(fichier);
+            exit(1);
+        }
+
+        if(annee_naissance < 0 || annee_naissance > annee){
+
+            printf("Erreur : annee de naissance invalide.\n");
+            fclose(fichier);
+            exit(1);
+        }
+
+        int age;
+
+        if(annee_naissance == 0){
+            age = -1;
+        }
+        else{
+            age = annee - annee_naissance;
+        }
+
+        pArbre accident = rechercheAccident(a, annee, id_accident);
+
+        if(accident == NULL){
+
+            int h = 0;
+
+            a = insertionAVL(a, annee, id_accident, &h);
+
+            accident = rechercheAccident(a, annee, id_accident);
+        }
+
+        Vehicule *v = rechercheVehicule(accident->vehicules, id_vehicule);
+
+        if(v == NULL){
+
+            accident->vehicules = ajouterVehicule(
+                accident->vehicules, id_vehicule, motif);
+
+            v = accident->vehicules;
+        }
+
+        v->victimes = ajouterVictime(v->victimes, age, genre, gravite);
+    }
+
+    if(ferror(fichier)){
+        printf("Erreur pendant la lecture du fichier.\n");
+        fclose(fichier);
+        exit(1);
+    }
+
+    fclose(fichier);
+
+    printf("Chargement des accidents termine.\n");
+
+    return a;
+}
+
+
+// Affichage du genre
+void afficherGenre(int genre){
+
+    if(genre == 1){
+        printf("Homme");
+    }
+    else if(genre == 2){
+        printf("Femme");
+    }
+    else{
+        printf("Non renseigne");
+    }
+}
+
+
+// Affichage de la gravite
+void afficherGravite(int gravite){
+
+    if(gravite == 1){
+        printf("Indemne");
+    }
+    else if(gravite == 2){
+        printf("Decede");
+    }
+    else if(gravite == 3){
+        printf("Blesse grave");
+    }
+    else if(gravite == 4){
+        printf("Blesse leger");
+    }
+    else{
+        printf("Non renseigne");
+    }
+}
+
+
+// Affichage du motif du trajet
+void afficherMotif(int motif){
+
+    if(motif == 1){
+        printf("Domicile - Travail");
+    }
+    else if(motif == 2){
+        printf("Domicile - Ecole");
+    }
+    else if(motif == 3){
+        printf("Courses");
+    }
+    else if(motif == 4){
+        printf("Deplacement professionnel");
+    }
+    else if(motif == 5){
+        printf("Loisirs");
+    }
+    else if(motif >= 6){
+        printf("Autre");
+    }
+    else{
+        printf("Non renseigne");
+    }
+}
+
+
+// Affichage d'un accident
+void afficherAccident(pArbre a){
+
+    if(a == NULL){
+        printf("Accident introuvable.\n");
+        return;
+    }
+
+    printf("\n===== INFORMATIONS ACCIDENT =====\n");
+
+    printf("Annee : %d\n", a->annee);
+    printf("Identifiant : %08d\n", a->id_accident);
+
+    Vehicule *v = a->vehicules;
+
+    while(v != NULL){
+
+        printf("\n------------------------------\n");
+
+        printf("Vehicule : %d\n", v->id_vehicule);
+
+        printf("Motif du trajet : ");
+        afficherMotif(v->motif);
+        printf("\n");
+
+        Victime *p = v->victimes;
+
+        int numero = 1;
+
+        while(p != NULL){
+
+            printf("\nVictime %d\n", numero);
+
+            if(p->age == -1){
+                printf("Age : Non renseigne\n");
+            }
+            else{
+                printf("Age : %d ans\n", p->age);
+            }
+
+            printf("Genre : ");
+            afficherGenre(p->genre);
+
+            printf("\nGravite : ");
+            afficherGravite(p->gravite);
+
+            printf("\n");
+
+            numero++;
+
+            p = p->suivant;
+        }
+
+        v = v->suivant;
+    }
+}
+
+
+void menuCrashData(pArbre a){
+
+    int choix = 1;
+    int annee;
+    int id_accident;
+
+    while(choix == 1){
+
+        printf("\n===== CRASH_DATA =====\n");
+
+        printf("Annee de l'accident : ");
+
+        if(scanf("%d", &annee) != 1 ||
+           annee < 2005 || annee > 2024){
+
+            printf("Erreur : annee invalide.\n");
+            return;
+        }
+
+        printf("Identifiant de l'accident : ");
+
+        if(scanf("%d", &id_accident) != 1 ||
+           id_accident < 0 || id_accident >= 100000000){
+
+            printf("Erreur : identifiant invalide.\n");
+            return;
+        }
+
+        pArbre accident = rechercheAccident(a, annee, id_accident);
+
+        afficherAccident(accident);
+
+        printf("\nVoulez-vous consulter un autre accident ?\n");
+        printf("1 - Oui\n");
+        printf("0 - Non\n");
+
+        if(scanf("%d", &choix) != 1 ||
+           choix < 0 || choix > 1){
+
+            printf("Erreur : choix invalide.\n");
+            return;
+        }
+    }
+}
+
+
+// Liberation des victimes
+void libererVictimes(Victime *liste){
+
+    Victime *tmp;
+
+    while(liste != NULL){
+
+        tmp = liste;
+
+        liste = liste->suivant;
+
+        free(tmp);
+    }
+}
+
+
+// Liberation des vehicules
+void libererVehicules(Vehicule *liste){
+
+    Vehicule *tmp;
+
+    while(liste != NULL){
+
+        tmp = liste;
+
+        liste = liste->suivant;
+
+        libererVictimes(tmp->victimes);
+
+        free(tmp);
+    }
+}
+
+
+// Liberation de l'AVL
+void libererAVL(pArbre a){
+
+    if(a != NULL){
+
+        libererAVL(a->fg);
+
+        libererAVL(a->fd);
+
+        libererVehicules(a->vehicules);
+
+        free(a);
+    }
+}
