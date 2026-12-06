@@ -330,32 +330,7 @@ void libererListeAge(ChainonAge *liste){
     }
 }
 
-int min(int a, int b){
-    if(a < b){
-        return a;
-    }
-    return b;
-}
 
-int max(int a, int b){
-    if(a > b){
-        return a;
-    }
-    return b;
-}
-
-pArbre rotationgauche(pArbre a){
-    int ea, eq;
-    pArbre pivot;
-
-    pivot= a->fd
-    a->fd= pivot->fg
-    pivot->fg = a
-
-    ea= a->equilibre
-    ep=pivot->equilibre
-
-    a->equilibre = ea -max(0,ep)-1
     
 
 
