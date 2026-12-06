@@ -34,5 +34,9 @@ int effectifTotal(ChainonAge *liste, int genre, int type_usager);
 void afficherPyramide(ChainonAge *liste, int genre, int type_usager);
 void menuAgeData(ChainonAge *liste);
 void libererListeAge(ChainonAge *liste);
+void afficherBarre(float pourcentage);
 
+void comparerGenres(ChainonAge *liste, int type_usager);
+
+void comparerUsagers(ChainonAge *liste, int genre);
 #endif
