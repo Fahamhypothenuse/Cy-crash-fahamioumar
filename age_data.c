@@ -364,7 +364,6 @@ void menuAgeData(ChainonAge *liste) {
     while (choix == 1) {
 
         printf("\n===== AGE_DATA =====\n");
-
         printf("1 - Comparaison des genres\n");
         printf("2 - Comparaison des types d'usagers\n");
         printf("3 - Pyramide avec filtres\n");
@@ -412,7 +411,7 @@ void menuAgeData(ChainonAge *liste) {
             comparerUsagers(liste, genre);
         }
 
-        else{
+        else {
             afficherPyramide(liste, genre, type_usager);
         }
 
@@ -431,7 +430,6 @@ void menuAgeData(ChainonAge *liste) {
 void libererListeAge(ChainonAge *liste) {
 
     ChainonAge *tmp;
-
     while (liste != NULL) {
         tmp = liste;
         liste = liste->suivant;

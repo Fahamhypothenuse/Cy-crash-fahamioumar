@@ -6,11 +6,11 @@
 
 // FONCTIONS
 
-Victime *creerVictime(int age, int genre, int gravite){
+Victime *creerVictime(int age, int genre, int gravite) {
 
     Victime *p = malloc(sizeof(Victime));
 
-    if(p == NULL){
+    if (p == NULL) {
         printf("Erreur allocation memoire.\n");
         exit(1);
     }
@@ -24,11 +24,11 @@ Victime *creerVictime(int age, int genre, int gravite){
 }
 
 
-Vehicule *creerVehicule(int id_vehicule, int motif){
+Vehicule *creerVehicule(int id_vehicule, int motif) {
 
     Vehicule *p = malloc(sizeof(Vehicule));
 
-    if(p == NULL){
+    if (p == NULL) {
         printf("Erreur allocation memoire.\n");
         exit(1);
     }
@@ -41,54 +41,49 @@ Vehicule *creerVehicule(int id_vehicule, int motif){
     return p;
 }
 
-pArbre creerArbre(int annee, int id_accident){
+pArbre creerArbre(int annee, int id_accident) {
 
     pArbre a = malloc(sizeof(Arbre));
 
-    if(a == NULL){
+    if (a == NULL) {
         printf("Erreur allocation memoire.\n");
         exit(1);
     }
 
     a->elmt = annee * 100000000LL + id_accident;
-
     a->annee = annee;
     a->id_accident = id_accident;
-
     a->vehicules = NULL;
-
     a->equilibre = 0;
 
     a->fg = NULL;
     a->fd = NULL;
-
     return a;
 }
 
-// Minimum
-int min(int a, int b){
 
-    if(a < b){
+// Minimum
+int min(int a, int b) {
+
+    if (a < b) {
         return a;
     }
-
     return b;
 }
 
 
 // Maximum
-int max(int a, int b){
+int max(int a, int b) {
 
-    if(a > b){
+    if (a > b) {
         return a;
     }
-
     return b;
 }
 
 
 // Rotation gauche
-pArbre rotationGauche(pArbre a){
+pArbre rotationGauche(pArbre a) {
 
     pArbre pivot;
     int eq_a, eq_p;
@@ -101,18 +96,15 @@ pArbre rotationGauche(pArbre a){
     eq_p = pivot->equilibre;
 
     a->equilibre = eq_a - max(eq_p, 0) - 1;
-
-    pivot->equilibre = min(min(eq_a - 2,
-                         eq_a + eq_p - 2), eq_p - 1);
+    pivot->equilibre = min(min(eq_a - 2, eq_a + eq_p - 2), eq_p - 1);
 
     a = pivot;
-
     return a;
 }
 
 
 // Rotation droite
-pArbre rotationDroite(pArbre a){
+pArbre rotationDroite(pArbre a) {
 
     pArbre pivot;
     int eq_a, eq_p;
@@ -126,20 +118,17 @@ pArbre rotationDroite(pArbre a){
 
     a->equilibre = eq_a - min(eq_p, 0) + 1;
 
-    pivot->equilibre = max(max(eq_a + 2,
-                         eq_a + eq_p + 2), eq_p + 1);
+    pivot->equilibre = max(max(eq_a + 2, eq_a + eq_p + 2), eq_p + 1);
 
     a = pivot;
-
     return a;
 }
 
 
 // Double rotation gauche
-pArbre doubleRotationGauche(pArbre a){
+pArbre doubleRotationGauche(pArbre a) {
 
     a->fd = rotationDroite(a->fd);
-
     return rotationGauche(a);
 }
 
@@ -148,32 +137,31 @@ pArbre doubleRotationGauche(pArbre a){
 pArbre doubleRotationDroite(pArbre a){
 
     a->fg = rotationGauche(a->fg);
-
     return rotationDroite(a);
 }
 
 
 // Equilibrage AVL
-pArbre equilibrerAVL(pArbre a){
+pArbre equilibrerAVL(pArbre a) {
 
-    if(a->equilibre >= 2){
+    if (a->equilibre >= 2) {
 
-        if(a->fd->equilibre >= 0){
+        if (a->fd->equilibre >= 0) {
             return rotationGauche(a);
         }
 
-        else{
+        else {
             return doubleRotationGauche(a);
         }
     }
 
-    else if(a->equilibre <= -2){
+    else if (a->equilibre <= -2) {
 
-        if(a->fg->equilibre <= 0){
+        if (a->fg->equilibre <= 0) {
             return rotationDroite(a);
         }
 
-        else{
+        else {
             return doubleRotationDroite(a);
         }
     }
@@ -183,47 +171,39 @@ pArbre equilibrerAVL(pArbre a){
 
 
 // Insertion AVL
-pArbre insertionAVL(pArbre a, int annee, int id_accident, int *h){
+pArbre insertionAVL(pArbre a, int annee, int id_accident, int *h) {
 
     long long e = annee * 100000000LL + id_accident;
 
-    if(a == NULL){
-
+    if (a == NULL) {
         *h = 1;
-
         return creerArbre(annee, id_accident);
     }
 
-    else if(e < a->elmt){
-
+    else if (e < a->elmt) {
         a->fg = insertionAVL(a->fg, annee, id_accident, h);
-
         *h = -*h;
     }
 
-    else if(e > a->elmt){
-
+    else if (e > a->elmt) {
         a->fd = insertionAVL(a->fd, annee, id_accident, h);
     }
 
-    else{
-
+    else {
         *h = 0;
-
         return a;
     }
 
-    if(*h != 0){
+    if (*h != 0) {
 
         a->equilibre = a->equilibre + *h;
-
         a = equilibrerAVL(a);
 
-        if(a->equilibre == 0){
+        if (a->equilibre == 0) {
             *h = 0;
         }
 
-        else{
+        else {
             *h = 1;
         }
     }
@@ -233,21 +213,21 @@ pArbre insertionAVL(pArbre a, int annee, int id_accident, int *h){
 
 
 // Recherche d'un accident
-pArbre rechercheAccident(pArbre a, int annee, int id_accident){
+pArbre rechercheAccident(pArbre a, int annee, int id_accident) {
 
     long long e = annee * 100000000LL + id_accident;
 
-    while(a != NULL){
+    while (a != NULL) {
 
-        if(e == a->elmt){
+        if (e == a->elmt) {
             return a;
         }
 
-        else if(e < a->elmt){
+        else if (e < a->elmt) {
             a = a->fg;
         }
 
-        else{
+        else {
             a = a->fd;
         }
     }
@@ -257,11 +237,11 @@ pArbre rechercheAccident(pArbre a, int annee, int id_accident){
 
 
 // Recherche d'un vehicule
-Vehicule *rechercheVehicule(Vehicule *liste, int id_vehicule){
+Vehicule *rechercheVehicule(Vehicule *liste, int id_vehicule) {
 
-    while(liste != NULL){
+    while (liste != NULL) {
 
-        if(liste->id_vehicule == id_vehicule){
+        if (liste->id_vehicule == id_vehicule) {
             return liste;
         }
 
@@ -273,44 +253,38 @@ Vehicule *rechercheVehicule(Vehicule *liste, int id_vehicule){
 
 
 // Ajout d'un vehicule en debut de liste
-Vehicule *ajouterVehicule(Vehicule *liste, int id_vehicule, int motif){
+Vehicule *ajouterVehicule(Vehicule *liste, int id_vehicule, int motif) {
 
     Vehicule *p = creerVehicule(id_vehicule, motif);
-
     p->suivant = liste;
-
     return p;
 }
 
 
 // Ajout d'une victime en debut de liste
-Victime *ajouterVictime(Victime *liste, int age, int genre, int gravite){
+Victime *ajouterVictime(Victime *liste, int age, int genre, int gravite) {
 
     Victime *p = creerVictime(age, genre, gravite);
-
     p->suivant = liste;
-
     return p;
 }
 
 
 // Chargement des accidents
-pArbre chargerCrashData(char *nom_fichier){
+pArbre chargerCrashData(char *nom_fichier) {
 
     FILE *fichier = fopen(nom_fichier, "r");
 
-    if(fichier == NULL){
+    if (fichier == NULL) {
         printf("Erreur ouverture du fichier.\n");
         exit(1);
     }
 
     pArbre a = NULL;
-
     char ligne[1024];
-
     fgets(ligne, sizeof(ligne), fichier);
 
-    while(fgets(ligne, sizeof(ligne), fichier) != NULL){
+    while (fgets(ligne, sizeof(ligne), fichier) != NULL) {
 
         int annee;
         int id_accident;
@@ -322,26 +296,21 @@ pArbre chargerCrashData(char *nom_fichier){
         int annee_naissance;
         int motif;
 
-        if(sscanf(ligne, "%d;%d;%d;%d;%d;%d;%d;%d;%d",
-                  &annee, &id_accident, &id_vehicule,
-                  &position, &type_usager, &gravite,
-                  &genre, &annee_naissance, &motif) != 9){
+        if (sscanf(ligne, "%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee, &id_accident, &id_vehicule,
+                  &position, &type_usager, &gravite, &genre, &annee_naissance, &motif) != 9) {
 
             printf("Erreur de lecture : %s\n", ligne);
             fclose(fichier);
             exit(1);
         }
 
-        if(annee < 2005 || annee > 2024 ||
-           id_accident < 0 || id_accident >= 100000000){
-
+        if (annee < 2005 || annee > 2024 || id_accident < 0 || id_accident >= 100000000) {
             printf("Erreur : identifiant ou annee invalide.\n");
             fclose(fichier);
             exit(1);
         }
 
-        if(annee_naissance < 0 || annee_naissance > annee){
-
+        if (annee_naissance < 0 || annee_naissance > annee) {
             printf("Erreur : annee de naissance invalide.\n");
             fclose(fichier);
             exit(1);
@@ -349,164 +318,161 @@ pArbre chargerCrashData(char *nom_fichier){
 
         int age;
 
-        if(annee_naissance == 0){
+        if (annee_naissance == 0) {
             age = -1;
         }
-        else{
+
+        else {
             age = annee - annee_naissance;
         }
 
         pArbre accident = rechercheAccident(a, annee, id_accident);
 
-        if(accident == NULL){
-
+        if (accident == NULL) {
             int h = 0;
-
             a = insertionAVL(a, annee, id_accident, &h);
-
             accident = rechercheAccident(a, annee, id_accident);
         }
 
         Vehicule *v = rechercheVehicule(accident->vehicules, id_vehicule);
 
-        if(v == NULL){
-
-            accident->vehicules = ajouterVehicule(
-                accident->vehicules, id_vehicule, motif);
-
+        if (v == NULL) {
+            accident->vehicules = ajouterVehicule(accident->vehicules, id_vehicule, motif);
             v = accident->vehicules;
         }
 
         v->victimes = ajouterVictime(v->victimes, age, genre, gravite);
     }
 
-    if(ferror(fichier)){
+    if (ferror(fichier)) {
         printf("Erreur pendant la lecture du fichier.\n");
         fclose(fichier);
         exit(1);
     }
 
     fclose(fichier);
-
     printf("Chargement des accidents termine.\n");
-
     return a;
 }
 
 
 // Affichage du genre
-void afficherGenre(int genre){
+void afficherGenre (int genre) {
 
-    if(genre == 1){
+    if (genre == 1) {
         printf("Homme");
     }
-    else if(genre == 2){
+
+    else if (genre == 2) {
         printf("Femme");
     }
-    else{
+
+    else {
         printf("Non renseigne");
     }
 }
 
 
 // Affichage de la gravite
-void afficherGravite(int gravite){
+void afficherGravite(int gravite) {
 
-    if(gravite == 1){
+    if (gravite == 1) {
         printf("Indemne");
     }
-    else if(gravite == 2){
+
+    else if (gravite == 2) {
         printf("Decede");
     }
-    else if(gravite == 3){
+
+    else if (gravite == 3) {
         printf("Blesse grave");
     }
-    else if(gravite == 4){
+
+    else if (gravite == 4) {
         printf("Blesse leger");
     }
-    else{
+
+    else {
         printf("Non renseigne");
     }
 }
 
 
 // Affichage du motif du trajet
-void afficherMotif(int motif){
+void afficherMotif(int motif) {
 
-    if(motif == 1){
+    if (motif == 1) {
         printf("Domicile - Travail");
     }
-    else if(motif == 2){
+
+    else if (motif == 2) {
         printf("Domicile - Ecole");
     }
-    else if(motif == 3){
+
+    else if (motif == 3) {
         printf("Courses");
     }
-    else if(motif == 4){
+
+    else if (motif == 4) {
         printf("Deplacement professionnel");
     }
-    else if(motif == 5){
+
+    else if (motif == 5) {
         printf("Loisirs");
     }
-    else if(motif >= 6){
+
+    else if (motif >= 6) {
         printf("Autre");
     }
-    else{
+
+    else {
         printf("Non renseigne");
     }
 }
 
 
 // Affichage d'un accident
-void afficherAccident(pArbre a){
+void afficherAccident(pArbre a) {
 
-    if(a == NULL){
+    if (a == NULL) {
         printf("Accident introuvable.\n");
         return;
     }
 
     printf("\n===== INFORMATIONS ACCIDENT =====\n");
-
     printf("Annee : %d\n", a->annee);
     printf("Identifiant : %08d\n", a->id_accident);
-
     Vehicule *v = a->vehicules;
 
-    while(v != NULL){
+    while(v != NULL) {
 
         printf("\n------------------------------\n");
-
         printf("Vehicule : %d\n", v->id_vehicule);
-
         printf("Motif du trajet : ");
         afficherMotif(v->motif);
         printf("\n");
 
         Victime *p = v->victimes;
-
         int numero = 1;
 
-        while(p != NULL){
-
+        while (p != NULL) {
             printf("\nVictime %d\n", numero);
 
-            if(p->age == -1){
+            if (p->age == -1) {
                 printf("Age : Non renseigne\n");
             }
-            else{
+
+            else {
                 printf("Age : %d ans\n", p->age);
             }
 
             printf("Genre : ");
             afficherGenre(p->genre);
-
             printf("\nGravite : ");
             afficherGravite(p->gravite);
-
             printf("\n");
 
             numero++;
-
             p = p->suivant;
         }
 
@@ -515,45 +481,38 @@ void afficherAccident(pArbre a){
 }
 
 
-void menuCrashData(pArbre a){
+void menuCrashData(pArbre a) {
 
     int choix = 1;
     int annee;
     int id_accident;
 
-    while(choix == 1){
+    while (choix == 1) {
 
         printf("\n===== CRASH_DATA =====\n");
 
         printf("Annee de l'accident : ");
 
-        if(scanf("%d", &annee) != 1 ||
-           annee < 2005 || annee > 2024){
-
+        if (scanf("%d", &annee) != 1 || annee < 2005 || annee > 2024) {
             printf("Erreur : annee invalide.\n");
             return;
         }
 
         printf("Identifiant de l'accident : ");
 
-        if(scanf("%d", &id_accident) != 1 ||
-           id_accident < 0 || id_accident >= 100000000){
-
+        if (scanf("%d", &id_accident) != 1 || id_accident < 0 || id_accident >= 100000000) {
             printf("Erreur : identifiant invalide.\n");
             return;
         }
 
         pArbre accident = rechercheAccident(a, annee, id_accident);
-
         afficherAccident(accident);
 
         printf("\nVoulez-vous consulter un autre accident ?\n");
         printf("1 - Oui\n");
         printf("0 - Non\n");
 
-        if(scanf("%d", &choix) != 1 ||
-           choix < 0 || choix > 1){
-
+        if (scanf("%d", &choix) != 1 || choix < 0 || choix > 1) {
             printf("Erreur : choix invalide.\n");
             return;
         }
@@ -562,50 +521,41 @@ void menuCrashData(pArbre a){
 
 
 // Liberation des victimes
-void libererVictimes(Victime *liste){
+void libererVictimes(Victime *liste) {
 
     Victime *tmp;
 
-    while(liste != NULL){
+    while (liste != NULL) {
 
         tmp = liste;
-
         liste = liste->suivant;
-
         free(tmp);
     }
 }
 
 
 // Liberation des vehicules
-void libererVehicules(Vehicule *liste){
+void libererVehicules(Vehicule *liste) {
 
     Vehicule *tmp;
 
-    while(liste != NULL){
+    while (liste != NULL) {
 
         tmp = liste;
-
         liste = liste->suivant;
-
         libererVictimes(tmp->victimes);
-
         free(tmp);
     }
 }
 
 
 // Liberation de l'AVL
-void libererAVL(pArbre a){
+void libererAVL(pArbre a) {
 
-    if(a != NULL){
-
+    if (a != NULL) {
         libererAVL(a->fg);
-
         libererAVL(a->fd);
-
         libererVehicules(a->vehicules);
-
         free(a);
     }
 }
