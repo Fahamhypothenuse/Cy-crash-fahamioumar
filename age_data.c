@@ -358,81 +358,73 @@ void comparerUsagers(ChainonAge *liste, int genre) {
 
 void menuAgeData(ChainonAge *liste) {
 
-    int choix = 1;
-    int mode;
+    int mode = 1;
     int genre;
     int type_usager;
 
-    while (choix == 1) {
+    while (mode != 0) {
 
         printf("\n===== AGE_DATA =====\n");
         printf("1 - Comparaison des genres\n");
         printf("2 - Comparaison des types d'usagers\n");
         printf("3 - Pyramide avec filtres\n");
+        printf("0 - Quitter le programme\n");
 
-        if (scanf("%d", &mode) != 1 || mode < 1 || mode > 3) {
+        if (scanf("%d", &mode) != 1 || mode < 0 || mode > 3) {
             printf("Erreur : mode invalide.\n");
             return;
         }
 
         printf("\033[H\033[2J\n\n\n");
 
-        genre = 0;
-        type_usager = 0;
+        if (mode != 0) {
 
-        if (mode == 2 || mode == 3) {
+            genre = 0;
+            type_usager = 0;
 
-            printf("\nChoisissez un genre :\n");
-            printf("0 - Tous\n");
-            printf("1 - Hommes\n");
-            printf("2 - Femmes\n");
+            if (mode == 2 || mode == 3) {
 
-            if (scanf("%d", &genre) != 1 || genre < 0 || genre > 2) {
-                printf("Erreur : genre invalide.\n");
-                return;
+                printf("\nChoisissez un genre :\n");
+                printf("0 - Tous\n");
+                printf("1 - Hommes\n");
+                printf("2 - Femmes\n");
+
+                if (scanf("%d", &genre) != 1 || genre < 0 || genre > 2) {
+                    printf("Erreur : genre invalide.\n");
+                    return;
+                }
+
+                printf("\033[H\033[2J\n\n\n");
             }
 
-            printf("\033[H\033[2J\n\n\n");
-        }
+            if (mode == 1 || mode == 3) {
 
-        if (mode == 1 || mode == 3) {
+                printf("\nChoisissez un type d'usager :\n");
+                printf("0 - Tous\n");
+                printf("1 - Conducteurs\n");
+                printf("2 - Passagers\n");
+                printf("3 - Pietons\n");
 
-            printf("\nChoisissez un type d'usager :\n");
-            printf("0 - Tous\n");
-            printf("1 - Conducteurs\n");
-            printf("2 - Passagers\n");
-            printf("3 - Pietons\n");
+                if (scanf("%d", &type_usager) != 1 || type_usager < 0 || type_usager > 3) {
+                    printf("Erreur : type d'usager invalide.\n");
+                    return;
+                }
 
-            if (scanf("%d", &type_usager) != 1 || type_usager < 0 || type_usager > 3) {
-                printf("Erreur : type d'usager invalide.\n");
-                return;
+                printf("\033[H\033[2J\n\n\n");
             }
 
-            printf("\033[H\033[2J\n\n\n");
+            if (mode == 1) {
+                comparerGenres(liste, type_usager);
+            }
+
+            else if (mode == 2) {
+                comparerUsagers(liste, genre);
+            }
+
+            else {
+                afficherPyramide(liste, genre, type_usager);
+            }
         }
-
-        if (mode == 1) {
-            comparerGenres(liste, type_usager);
-        }
-
-        else if (mode == 2) {
-            comparerUsagers(liste, genre);
-        }
-
-        else {
-            afficherPyramide(liste, genre, type_usager);
-        }
-
-        printf("\nVoulez-vous consulter d'autres statistiques ?\n");
-        printf("1 - Oui\n");
-        printf("0 - Non\n");
-
-        if (scanf("%d", &choix) != 1 || choix < 0 || choix > 1) {
-            printf("Erreur : choix invalide.\n");
-            return;
-        }
-
-        printf("\033[H\033[2J\n\n\n");
     }
 }
 
