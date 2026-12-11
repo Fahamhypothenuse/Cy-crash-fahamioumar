@@ -182,6 +182,7 @@ ChainonAge *chargerAgeData(char *nom_fichier) {
         actualiserStatsAge(p, genre, type_usager);
     }
 
+    printf("Lecture terminee.\n");
     fclose(fichier);
     return liste;
 }
@@ -364,7 +365,7 @@ void menuAgeData(ChainonAge *liste) {
 
     while (mode != 0) {
 
-        printf("\n===== AGE_DATA =====\n");
+        printf("\n\n===== AGE_DATA =====\n\n");
         printf("1 - Comparaison des genres\n");
         printf("2 - Comparaison des types d'usagers\n");
         printf("3 - Pyramide avec filtres\n");

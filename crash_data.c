@@ -485,44 +485,37 @@ void afficherAccident(pArbre a) {
 
 void menuCrashData(pArbre a) {
 
-    int choix = 1;
-    int annee;
+    int annee = 2005;
     int id_accident;
 
-    while (choix == 1) {
+    while (annee != 0) {
 
-        printf("\n===== CRASH_DATA =====\n");
+        printf("\n\n\n===== CRASH_DATA =====\n\n");
 
-        printf("Annee de l'accident : ");
+        printf("Saisissez l'Annee de l'accident (2005-2024)\n");
+        printf("Ou bien 0 pour quitter le programme.\n\n");
 
-        if (scanf("%d", &annee) != 1 || annee < 2005 || annee > 2024) {
+        if (scanf("%d", &annee) != 1 || (annee < 2005 && annee != 0) || annee > 2024) {
             printf("Erreur : annee invalide.\n");
             return;
         }
 
-        printf("Identifiant de l'accident : ");
+        if (annee != 0) {
+            printf("Identifiant de l'accident : ");
 
-        if (scanf("%d", &id_accident) != 1 || id_accident < 0 || id_accident >= 100000000) {
-            printf("Erreur : identifiant invalide.\n");
-            return;
+            if (scanf("%d", &id_accident) != 1 || id_accident < 0 || id_accident >= 100000000) {
+                printf("Erreur : identifiant invalide.\n");
+                return;
+            }
+
+            printf("\033[H\033[2J\n\n\n");
+
+            pArbre accident = rechercheAccident(a, annee, id_accident);
+            afficherAccident(accident);
         }
-
-        printf("\033[H\033[2J\n\n\n");
-
-        pArbre accident = rechercheAccident(a, annee, id_accident);
-        afficherAccident(accident);
-
-        printf("\nVoulez-vous consulter un autre accident ?\n");
-        printf("1 - Oui\n");
-        printf("0 - Non\n");
-
-        if (scanf("%d", &choix) != 1 || choix < 0 || choix > 1) {
-            printf("Erreur : choix invalide.\n");
-            return;
-        }
-
-        printf("\033[H\033[2J\n\n\n");
     }
+
+    printf("\033[H\033[2J\n\n\n");
 }
 
 
