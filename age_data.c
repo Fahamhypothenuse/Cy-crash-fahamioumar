@@ -132,6 +132,8 @@ ChainonAge *chargerAgeData(char *nom_fichier) {
         exit(1);
     }
 
+    printf("Fichier ouvert avec succes !\n\nVeuillez patienter.\n");
+
     ChainonAge *liste = NULL;
 
     char ligne[1024];

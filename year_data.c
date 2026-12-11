@@ -55,6 +55,7 @@ void menuYearData(StatAnnee tab[NB_ANNEES]) {
             return;
         }
 
+        printf("\033[H\033[2J\n\n\n");
         afficherStatsAnnee(tab, annee);
 
         printf("\nVoulez-vous regarder une autre annee ?\n");
@@ -65,7 +66,11 @@ void menuYearData(StatAnnee tab[NB_ANNEES]) {
             printf("Erreur : choix invalide.\n");
             return;
         }
+
+        printf("\033[H\033[2J\n\n\n");
     }
+
+    printf("\033[H\033[2J\n\n\n");
 }
 
 
@@ -138,7 +143,7 @@ int chargerYearData(char *nom_fichier, StatAnnee statistiques[NB_ANNEES]){
         return 1;
     }
 
-    printf("Fichier ouvert avec succes !\n");
+    printf("Fichier ouvert avec succes !\n\nVeuillez patienter.\n");
     
     char ligne[1024];
     fgets(ligne, sizeof(ligne), fichier);
@@ -154,7 +159,6 @@ int chargerYearData(char *nom_fichier, StatAnnee statistiques[NB_ANNEES]){
     }
 
     while (fgets(ligne, sizeof(ligne), fichier) != NULL) {
-
         int annee;
         int id_accident;
         int id_vehicule;
