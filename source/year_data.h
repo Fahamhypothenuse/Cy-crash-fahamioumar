@@ -4,6 +4,9 @@
     #define NB_ANNEES 20
 
 
+
+    // STRUCTURES
+
     typedef struct {
 
         int nb_accidents;
@@ -20,8 +23,11 @@
         int annee;
         int id_accident;
 
-    }Accident;
+    } Accident;
 
+
+
+    // PROTOTYPES
 
     void initialiserStats(StatAnnee tab[NB_ANNEES]);
 

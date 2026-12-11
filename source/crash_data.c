@@ -2,6 +2,10 @@
 #include <stdlib.h>
 #include "crash_data.h"
 
+
+
+// FONCTIONS
+
 Victime *creerVictime(int age, int genre, int gravite){
 
     Victime *p = malloc(sizeof(Victime));

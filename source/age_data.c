@@ -2,6 +2,10 @@
 #include <stdlib.h>
 #include "age_data.h"
 
+
+
+// FONCTIONS
+
 ChainonAge *creationChainonAge(int age){
 
     ChainonAge *p = malloc(sizeof(ChainonAge));

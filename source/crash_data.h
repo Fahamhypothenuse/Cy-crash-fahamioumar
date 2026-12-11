@@ -3,6 +3,9 @@
     #define CRASH_DATA_H
 
 
+
+    // STRUCTURES
+
     typedef struct _victime{
 
         int age;
@@ -44,6 +47,10 @@
 
 
     typedef Arbre *pArbre;
+
+    
+
+    // PROTOTYPES
 
     Victime *creerVictime(int age, int genre, int gravite);
 

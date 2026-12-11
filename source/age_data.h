@@ -2,6 +2,9 @@
 
     #define AGE_DATA_H
 
+    
+
+    // STRUCTURES
 
     typedef struct _chainonage {
 
@@ -27,6 +30,9 @@
     } ChainonAge;
 
     
+
+    // PROTOTYPES
+
     ChainonAge *creationChainonAge(int age);
 
     ChainonAge *rechercheAge(ChainonAge *liste, int age);

@@ -1,4 +1,4 @@
-# Crash Tech  -  Préing2 MI3 Groupe J  -  Fahami Boina,  Oumar Diarra,   Axel Can
+# Crash Tech  -  Préing2 MI3 Groupe J  -  Fahami Boina,  Oumar Diarra,  Axel Can
 
 ### Programme d'analyse de données d'accidents de voitures
 
