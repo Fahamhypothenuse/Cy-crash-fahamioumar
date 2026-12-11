@@ -372,13 +372,13 @@ void menuAgeData(ChainonAge *liste) {
         printf("0 - Quitter le programme\n");
 
         if (scanf("%d", &mode) != 1 || mode < 0 || mode > 3) {
+            while (((mode = getchar()) != '\n') && (mode != EOF)) {}
+            printf("\033[H\033[2J\n\n\n");
             printf("Erreur : mode invalide.\n");
-            return;
         }
 
-        printf("\033[H\033[2J\n\n\n");
-
-        if (mode != 0) {
+        else if (mode != 0) {
+            printf("\033[H\033[2J\n\n\n");
 
             genre = 0;
             type_usager = 0;
@@ -391,14 +391,18 @@ void menuAgeData(ChainonAge *liste) {
                 printf("2 - Femmes\n");
 
                 if (scanf("%d", &genre) != 1 || genre < 0 || genre > 2) {
+                    while (((genre = getchar()) != '\n') && (genre != EOF)) {}
+                    printf("\033[H\033[2J\n\n\n");
                     printf("Erreur : genre invalide.\n");
-                    return;
                 }
 
-                printf("\033[H\033[2J\n\n\n");
+                else if (mode == 2) {
+                    printf("\033[H\033[2J\n\n\n");
+                    comparerUsagers(liste, genre);
+                }
             }
 
-            if (mode == 1 || mode == 3) {
+            if (mode == 1 || (mode == 3 && (genre == 0 || genre == 1 || genre == 2))) {
 
                 printf("\nChoisissez un type d'usager :\n");
                 printf("0 - Tous\n");
@@ -407,26 +411,25 @@ void menuAgeData(ChainonAge *liste) {
                 printf("3 - Pietons\n");
 
                 if (scanf("%d", &type_usager) != 1 || type_usager < 0 || type_usager > 3) {
+                    while (((genre = getchar()) != '\n') && (genre != EOF)) {}
+                    printf("\033[H\033[2J\n\n\n");
                     printf("Erreur : type d'usager invalide.\n");
-                    return;
                 }
 
-                printf("\033[H\033[2J\n\n\n");
-            }
+                else if (mode == 1) {
+                    printf("\033[H\033[2J\n\n\n");
+                    comparerGenres(liste, type_usager);
+                }
 
-            if (mode == 1) {
-                comparerGenres(liste, type_usager);
-            }
-
-            else if (mode == 2) {
-                comparerUsagers(liste, genre);
-            }
-
-            else {
-                afficherPyramide(liste, genre, type_usager);
+                else if (mode == 3) {
+                    printf("\033[H\033[2J\n\n\n");
+                    afficherPyramide(liste, genre, type_usager);
+                }    
             }
         }
     }
+
+    printf("\033[H\033[2J\n\n\n");
 }
 
 
