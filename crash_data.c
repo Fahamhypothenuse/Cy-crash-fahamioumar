@@ -496,22 +496,25 @@ void menuCrashData(pArbre a) {
         printf("Ou bien 0 pour quitter le programme.\n\n");
 
         if (scanf("%d", &annee) != 1 || (annee < 2005 && annee != 0) || annee > 2024) {
+            while (((annee = getchar()) != '\n') && (annee != EOF)) {}
+            printf("\033[H\033[2J\n\n\n");
             printf("Erreur : annee invalide.\n");
-            return;
         }
 
-        if (annee != 0) {
+        else if (annee != 0) {
             printf("Identifiant de l'accident : ");
 
             if (scanf("%d", &id_accident) != 1 || id_accident < 0 || id_accident >= 100000000) {
+                while (((id_accident = getchar()) != '\n') && (id_accident != EOF)) {}
+                printf("\033[H\033[2J\n\n\n");
                 printf("Erreur : identifiant invalide.\n");
-                return;
             }
 
-            printf("\033[H\033[2J\n\n\n");
-
-            pArbre accident = rechercheAccident(a, annee, id_accident);
-            afficherAccident(accident);
+            else {
+                printf("\033[H\033[2J\n\n\n");
+                pArbre accident = rechercheAccident(a, annee, id_accident);
+                afficherAccident(accident);
+            }
         }
     }
 

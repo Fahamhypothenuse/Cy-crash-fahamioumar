@@ -411,7 +411,7 @@ void menuAgeData(ChainonAge *liste) {
                 printf("3 - Pietons\n");
 
                 if (scanf("%d", &type_usager) != 1 || type_usager < 0 || type_usager > 3) {
-                    while (((genre = getchar()) != '\n') && (genre != EOF)) {}
+                    while (((type_usager = getchar()) != '\n') && (type_usager != EOF)) {}
                     printf("\033[H\033[2J\n\n\n");
                     printf("Erreur : type d'usager invalide.\n");
                 }
