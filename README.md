@@ -7,9 +7,12 @@
 
 ## ----- COMPILATION -----
 
-Pour compiler ou recompiler le programme, exécuter les commandes :
+Pour compiler ou recompiler le programme, se placer sur le terminal dans le répertoire du fichier Makefile, puis exécuter la commande :
 
 make
+
+
+Pour nettoyer les fichiers de compilation, exécuter la commande :
 
 make clean
 
@@ -18,15 +21,15 @@ make clean
 
 ## ----- EXECUTION -----
 
-Pour exécuter le programme, après compilation, il faut mettre le fichier de données .csv dans le dossier du fichier "crashTech", se placer sur le terminal dans ce même dossier, et exécuter la commande :
+Pour exécuter le programme après compilation, se placer sur le terminal dans le même répertoire que crashTech, puis exécuter la commande :
 
-./crashTech MODE NOM_FICHIER
+./crashTech MODE FICHIER
 
 avec :
 
-- MODE le mode d'utilisation, YEAR_DATA, AGE_DATA ou CRASH_DATA
+- MODE, le mode d'utilisation, YEAR_DATA, AGE_DATA ou CRASH_DATA
 
-- NOM_FICHIER le nom du fichier de données .csv à analyser
+- FICHIER, le chemin menant au fichier de données .csv à analyser, ou bien son nom si celui si ce trouve dans le même répertoire que crashTech
 
 
 exemple : 
