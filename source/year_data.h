@@ -1,33 +1,38 @@
 #ifndef YEAR_DATA_H
-#define YEAR_DATA_H
-#define NB_ANNEES 20
 
-typedef struct{
+    #define YEAR_DATA_H
+    #define NB_ANNEES 20
 
-    int nb_accidents;
-    int nb_indemnes;
-    int nb_morts;
-    int nb_blesses_graves;
-    int nb_blesses_legers;
-}StatAnnee;
 
-typedef struct{
-    int annee;
-    int id_accident;
-}Accident;
+    typedef struct {
 
-void initialiserStats(StatAnnee tab[NB_ANNEES]);
+        int nb_accidents;
+        int nb_indemnes;
+        int nb_morts;
+        int nb_blesses_graves;
+        int nb_blesses_legers;
 
-int chargerYearData(char *fichier, StatAnnee tab[NB_ANNEES]);
+    } StatAnnee;
 
-void afficherStatsAnnee(StatAnnee tab[NB_ANNEES], int annee);
 
-void menuYearData(StatAnnee tab[NB_ANNEES]);
+    typedef struct {
 
-void fusion(Accident *tab, int debut, int milieu, int fin);
+        int annee;
+        int id_accident;
 
-void triFusion(Accident *tab, int debut, int fin);
+    }Accident;
+
+
+    void initialiserStats(StatAnnee tab[NB_ANNEES]);
+
+    int chargerYearData(char *fichier, StatAnnee tab[NB_ANNEES]);
+
+    void afficherStatsAnnee(StatAnnee tab[NB_ANNEES], int annee);
+
+    void menuYearData(StatAnnee tab[NB_ANNEES]);
+
+    void fusion(Accident *tab, int debut, int milieu, int fin);
+
+    void triFusion(Accident *tab, int debut, int fin);
 
 #endif
-
-

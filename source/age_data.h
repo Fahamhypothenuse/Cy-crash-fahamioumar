@@ -1,42 +1,56 @@
 #ifndef AGE_DATA_H
-#define AGE_DATA_H
 
-typedef struct ChainonAge{
+    #define AGE_DATA_H
 
-    int age;
 
-    int nb_hommes;
-    int nb_femmes;
+    typedef struct _chainonage {
 
-    int nb_conducteurs;
-    int nb_passagers;
-    int nb_pietons;
+        int age;
 
-    int hommes_conducteurs;
-    int hommes_passagers;
-    int hommes_pietons;
+        int nb_hommes;
+        int nb_femmes;
 
-    int femmes_conductrices;
-    int femmes_passageres;
-    int femmes_pietonnes;
+        int nb_conducteurs;
+        int nb_passagers;
+        int nb_pietons;
 
-    struct ChainonAge *suivant;
+        int hommes_conducteurs;
+        int hommes_passagers;
+        int hommes_pietons;
 
-} ChainonAge;
+        int femmes_conductrices;
+        int femmes_passageres;
+        int femmes_pietonnes;
 
-ChainonAge *creationChainonAge(int age);
-ChainonAge *rechercheAge(ChainonAge *liste, int age);
-void actualiserStatsAge(ChainonAge *p, int genre, int type_usager);
-ChainonAge *insertionAge(ChainonAge *liste, int age);
-ChainonAge *chargerAgeData(char *nom_fichier);
-int effectifAge(ChainonAge *p, int genre, int type_usager);
-int effectifTotal(ChainonAge *liste, int genre, int type_usager);
-void afficherPyramide(ChainonAge *liste, int genre, int type_usager);
-void menuAgeData(ChainonAge *liste);
-void libererListeAge(ChainonAge *liste);
-void afficherBarre(float pourcentage);
+        struct _chainonage *suivant;
 
-void comparerGenres(ChainonAge *liste, int type_usager);
+    } ChainonAge;
 
-void comparerUsagers(ChainonAge *liste, int genre);
+    
+    ChainonAge *creationChainonAge(int age);
+
+    ChainonAge *rechercheAge(ChainonAge *liste, int age);
+
+    void actualiserStatsAge(ChainonAge *p, int genre, int type_usager);
+
+    ChainonAge *insertionAge(ChainonAge *liste, int age);
+
+    ChainonAge *chargerAgeData(char *nom_fichier);
+
+    int effectifAge(ChainonAge *p, int genre, int type_usager);
+
+    int effectifTotal(ChainonAge *liste, int genre, int type_usager);
+
+    void afficherPyramide(ChainonAge *liste, int genre, int type_usager);
+
+    void menuAgeData(ChainonAge *liste);
+
+    void libererListeAge(ChainonAge *liste);
+
+    void afficherBarre(float pourcentage);
+
+    void comparerGenres(ChainonAge *liste, int type_usager);
+
+    void comparerUsagers(ChainonAge *liste, int genre);
+
 #endif
