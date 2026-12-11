@@ -507,6 +507,8 @@ void menuCrashData(pArbre a) {
             return;
         }
 
+        printf("\033[H\033[2J\n\n\n");
+
         pArbre accident = rechercheAccident(a, annee, id_accident);
         afficherAccident(accident);
 
@@ -518,6 +520,8 @@ void menuCrashData(pArbre a) {
             printf("Erreur : choix invalide.\n");
             return;
         }
+
+        printf("\033[H\033[2J\n\n\n");
     }
 }
 
