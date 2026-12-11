@@ -375,6 +375,8 @@ void menuAgeData(ChainonAge *liste) {
             return;
         }
 
+        printf("\033[H\033[2J\n\n\n");
+
         genre = 0;
         type_usager = 0;
 
@@ -389,6 +391,8 @@ void menuAgeData(ChainonAge *liste) {
                 printf("Erreur : genre invalide.\n");
                 return;
             }
+
+            printf("\033[H\033[2J\n\n\n");
         }
 
         if (mode == 1 || mode == 3) {
@@ -403,6 +407,8 @@ void menuAgeData(ChainonAge *liste) {
                 printf("Erreur : type d'usager invalide.\n");
                 return;
             }
+
+            printf("\033[H\033[2J\n\n\n");
         }
 
         if (mode == 1) {
@@ -425,6 +431,8 @@ void menuAgeData(ChainonAge *liste) {
             printf("Erreur : choix invalide.\n");
             return;
         }
+
+        printf("\033[H\033[2J\n\n\n");
     }
 }
 
