@@ -46,18 +46,22 @@ void menuYearData(StatAnnee tab[NB_ANNEES]) {
         printf("\nOu bien Saisissez 0 pour quitter le programme.\n");    
 
         if (scanf("%d", &annee) != 1) {
+            while (((annee = getchar()) != '\n') && (annee != EOF)) {}
+            printf("\033[H\033[2J\n\n\n");
             printf("Erreur : saisie invalide.\n");
-            return;
         }
 
-        if (annee != 0) {
+        else if (annee != 0) {
             if (annee < 2005 || annee > 2024) {
+                while (((annee = getchar()) != '\n') && (annee != EOF)) {}
+                printf("\033[H\033[2J\n\n\n");
                 printf("Erreur : annee invalide.\n");
-                return;
             }
 
-            printf("\033[H\033[2J\n\n\n");
-            afficherStatsAnnee(tab, annee);        
+            else {
+                printf("\033[H\033[2J\n\n\n");
+                afficherStatsAnnee(tab, annee);
+            }    
         }
     }
 
