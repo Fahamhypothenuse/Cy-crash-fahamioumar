@@ -11,6 +11,7 @@
         int age;
         int genre;
         int gravite;
+        int type;
 
         struct _victime *suivant;
 
@@ -52,7 +53,7 @@
 
     // PROTOTYPES
 
-    Victime *creerVictime(int age, int genre, int gravite);
+    Victime *creerVictime(int age, int genre, int gravite, int type);
     Vehicule *creerVehicule(int id_vehicule, int motif);
     pArbre creerArbre(int annee, int id_accident);
     int min(int a, int b);
@@ -66,11 +67,12 @@
     pArbre rechercheAccident(pArbre a, int annee, int id_accident);
     Vehicule *rechercheVehicule(Vehicule *liste, int id_vehicule);
     Vehicule *ajouterVehicule(Vehicule *liste, int id_vehicule, int motif);
-    Victime *ajouterVictime(Victime *liste, int age, int genre, int gravite);
+    Victime *ajouterVictime(Victime *liste, int age, int genre, int gravite, int type);
     pArbre chargerCrashData(char *nom_fichier);
     void afficherGenre(int genre);
     void afficherGravite(int gravite);
     void afficherMotif(int motif);
+    void afficherType(int type);
     void afficherAccident(pArbre a);
     void menuCrashData(pArbre a);
     void libererVictimes(Victime *liste);

@@ -6,7 +6,7 @@
 
 // FONCTIONS
 
-Victime *creerVictime(int age, int genre, int gravite) {
+Victime *creerVictime(int age, int genre, int gravite, int type) {
 
     Victime *p = malloc(sizeof(Victime));
 
@@ -18,6 +18,7 @@ Victime *creerVictime(int age, int genre, int gravite) {
     p->age = age;
     p->genre = genre;
     p->gravite = gravite;
+    p->type = type;
     p->suivant = NULL;
 
     return p;
@@ -262,9 +263,9 @@ Vehicule *ajouterVehicule(Vehicule *liste, int id_vehicule, int motif) {
 
 
 // Ajout d'une victime en debut de liste
-Victime *ajouterVictime(Victime *liste, int age, int genre, int gravite) {
+Victime *ajouterVictime(Victime *liste, int age, int genre, int gravite, int type) {
 
-    Victime *p = creerVictime(age, genre, gravite);
+    Victime *p = creerVictime(age, genre, gravite, type);
     p->suivant = liste;
     return p;
 }
@@ -292,14 +293,14 @@ pArbre chargerCrashData(char *nom_fichier) {
         int id_accident;
         int id_vehicule;
         int position;
-        int type_usager;
+        int type;
         int gravite;
         int genre;
         int annee_naissance;
         int motif;
 
         if (sscanf(ligne, "%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee, &id_accident, &id_vehicule,
-                  &position, &type_usager, &gravite, &genre, &annee_naissance, &motif) != 9) {
+                  &position, &type, &gravite, &genre, &annee_naissance, &motif) != 9) {
 
             printf("Erreur de lecture : %s\n", ligne);
             fclose(fichier);
@@ -343,7 +344,7 @@ pArbre chargerCrashData(char *nom_fichier) {
             v = accident->vehicules;
         }
 
-        v->victimes = ajouterVictime(v->victimes, age, genre, gravite);
+        v->victimes = ajouterVictime(v->victimes, age, genre, gravite, type);
     }
 
     if (ferror(fichier)) {
@@ -433,6 +434,29 @@ void afficherMotif(int motif) {
 }
 
 
+// Affichage du type de victime
+void afficherType(int type) {
+
+    switch (type) {
+        case 1:
+            printf("Conducteur");
+            break;
+        
+        case 2:
+            printf("Passager");
+            break;
+
+        case 3:
+            printf("Piéton");
+            break;
+        
+        default:
+            printf("Non relevé");
+            break;
+    }
+}
+
+
 // Affichage d'un accident
 void afficherAccident(pArbre a) {
 
@@ -441,15 +465,50 @@ void afficherAccident(pArbre a) {
         return;
     }
 
-    printf("\n===== INFORMATIONS ACCIDENT =====\n");
+    printf("\n===== INFORMATIONS ACCIDENT =====\n\n");
     printf("Annee : %d\n", a->annee);
     printf("Identifiant : %08d\n", a->id_accident);
+
     Vehicule *v = a->vehicules;
 
-    while(v != NULL) {
+    int tid;
+    int tmotif;
+    Victime *tvictimes;
 
-        printf("\n------------------------------\n");
-        printf("Vehicule : %d\n", v->id_vehicule);
+    while (v != NULL) {
+        if (v->suivant != NULL) {
+            if (v->id_vehicule > (v->suivant)->id_vehicule) {
+                tid = v->id_vehicule;
+                tmotif = v->motif;
+                tvictimes = v->victimes;
+
+                v->id_vehicule = (v->suivant)->id_vehicule;
+                v->motif = (v->suivant)->motif;
+                v->victimes = (v->suivant)->victimes;
+
+                (v->suivant)->id_vehicule = tid;
+                (v->suivant)->motif = tmotif;
+                (v->suivant)->victimes = tvictimes;
+
+                v = a->vehicules;
+            }
+
+            else {
+                v = v->suivant;
+            }
+        }
+
+        else {
+            v = v->suivant;
+        }
+    }
+
+    v = a->vehicules;
+    
+    while (v != NULL) {
+
+        printf("\n------------------------------\n\n");
+        printf("Identifiant vehicule : %d\n", v->id_vehicule);
         printf("Motif du trajet : ");
         afficherMotif(v->motif);
         printf("\n");
@@ -472,12 +531,14 @@ void afficherAccident(pArbre a) {
             afficherGenre(p->genre);
             printf("\nGravite : ");
             afficherGravite(p->gravite);
+            printf("\nType : ");
+            afficherType(p->type);
             printf("\n");
 
             numero++;
             p = p->suivant;
         }
-
+        
         v = v->suivant;
     }
 }
