@@ -235,6 +235,3 @@ int chargerYearData(char *nom_fichier, StatAnnee statistiques[NB_ANNEES]){
     printf("Lecture finie !\n");
     return 0;
 }
-    
-    
-    
