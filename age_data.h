@@ -34,29 +34,17 @@
     // PROTOTYPES
 
     ChainonAge *creationChainonAge(int age);
-
     ChainonAge *rechercheAge(ChainonAge *liste, int age);
-
     void actualiserStatsAge(ChainonAge *p, int genre, int type_usager);
-
     ChainonAge *insertionAge(ChainonAge *liste, int age);
-
     ChainonAge *chargerAgeData(char *nom_fichier);
-
     int effectifAge(ChainonAge *p, int genre, int type_usager);
-
     int effectifTotal(ChainonAge *liste, int genre, int type_usager);
-
     void afficherPyramide(ChainonAge *liste, int genre, int type_usager);
-
     void menuAgeData(ChainonAge *liste);
-
     void libererListeAge(ChainonAge *liste);
-
     void afficherBarre(float pourcentage);
-
     void comparerGenres(ChainonAge *liste, int type_usager);
-
     void comparerUsagers(ChainonAge *liste, int genre);
 
 #endif

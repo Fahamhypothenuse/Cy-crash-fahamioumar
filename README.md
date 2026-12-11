@@ -7,19 +7,7 @@
 
 ## ----- COMPILATION -----
 
-Pour compiler ou recompiler le programme, il faut simplement se positioner sur le terminal dans le dossier du script "compilation.sh", et exécuter la commande suivante :
-
-./compilation.sh
-
-
-
-si cela ne fonctionne pas essayer la commande :
-
-bash compilation.sh
-
-
-
-si cela ne fonctionne toujours pas, allez dans le dossier "source" et exécuter les commandes :
+Pour compiler ou recompiler le programme, exécuter les commandes :
 
 make
 

@@ -30,15 +30,10 @@
     // PROTOTYPES
 
     void initialiserStats(StatAnnee tab[NB_ANNEES]);
-
     int chargerYearData(char *fichier, StatAnnee tab[NB_ANNEES]);
-
     void afficherStatsAnnee(StatAnnee tab[NB_ANNEES], int annee);
-
     void menuYearData(StatAnnee tab[NB_ANNEES]);
-
     void fusion(Accident *tab, int debut, int milieu, int fin);
-
     void triFusion(Accident *tab, int debut, int fin);
 
 #endif

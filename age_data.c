@@ -6,11 +6,11 @@
 
 // FONCTIONS
 
-ChainonAge *creationChainonAge(int age){
+ChainonAge *creationChainonAge(int age) {
 
     ChainonAge *p = malloc(sizeof(ChainonAge));
 
-    if(p == NULL){
+    if(p == NULL) {
         printf("Erreur allocation memoire.\n");
         exit(1);
     }
@@ -36,11 +36,13 @@ ChainonAge *creationChainonAge(int age){
 
     return p;
 }
-ChainonAge *rechercheAge(ChainonAge *liste, int age){
 
-    while(liste != NULL){
 
-        if(liste->age == age){
+ChainonAge *rechercheAge(ChainonAge *liste, int age) {
+
+    while (liste != NULL) {
+
+        if (liste->age == age) {
             return liste;
         }
 
@@ -50,80 +52,82 @@ ChainonAge *rechercheAge(ChainonAge *liste, int age){
     return NULL;
 }
 
-ChainonAge *insertionAge(ChainonAge *liste, int age){
+
+ChainonAge *insertionAge(ChainonAge *liste, int age) {
 
     ChainonAge *p = creationChainonAge(age);
 
-    if(liste == NULL || age < liste->age){
-
+    if (liste == NULL || age < liste->age) {
         p->suivant = liste;
-
         return p;
     }
 
     ChainonAge *courant = liste;
 
-    while(courant->suivant != NULL &&
-          courant->suivant->age < age){
-
+    while (courant->suivant != NULL && courant->suivant->age < age) {
         courant = courant->suivant;
     }
 
     p->suivant = courant->suivant;
-
     courant->suivant = p;
 
     return liste;
 }
 
-void actualiserStatsAge(ChainonAge *p, int genre, int type_usager){
 
-    if(genre == 1){
+void actualiserStatsAge(ChainonAge *p, int genre, int type_usager) {
+
+    if (genre == 1) {
         p->nb_hommes++;
     }
-    else if(genre == 2){
+
+    else if (genre == 2) {
         p->nb_femmes++;
     }
 
-    if(type_usager == 1){
+    if (type_usager == 1) {
         p->nb_conducteurs++;
 
-        if(genre == 1){
+        if (genre == 1) {
             p->hommes_conducteurs++;
         }
-        else if(genre == 2){
+
+        else if (genre == 2) {
             p->femmes_conductrices++;
         }
     }
 
-    else if(type_usager == 2){
+    else if (type_usager == 2) {
         p->nb_passagers++;
 
-        if(genre == 1){
+        if (genre == 1) {
             p->hommes_passagers++;
         }
-        else if(genre == 2){
+
+        else if (genre == 2) {
             p->femmes_passageres++;
         }
     }
 
-    else if(type_usager == 3){
+    else if (type_usager == 3) {
         p->nb_pietons++;
 
-        if(genre == 1){
+        if (genre == 1) {
             p->hommes_pietons++;
         }
-        else if(genre == 2){
+
+        else if(genre == 2) {
             p->femmes_pietonnes++;
         }
     }
 }
 
-ChainonAge *chargerAgeData(char *nom_fichier){
+
+ChainonAge *chargerAgeData(char *nom_fichier) {
 
     FILE *fichier = fopen(nom_fichier, "r");
 
-    if(fichier == NULL){
+    if (fichier == NULL) {
         printf("Erreur ouverture du fichier.\n");
         exit(1);
     }
@@ -131,10 +135,9 @@ ChainonAge *chargerAgeData(char *nom_fichier){
     ChainonAge *liste = NULL;
 
     char ligne[1024];
-
     fgets(ligne, sizeof(ligne), fichier);
 
-    while(fgets(ligne, sizeof(ligne), fichier) != NULL){
+    while (fgets(ligne, sizeof(ligne), fichier) != NULL) {
 
         int annee;
         int id_accident;
@@ -146,33 +149,31 @@ ChainonAge *chargerAgeData(char *nom_fichier){
         int annee_naissance;
         int motif;
 
-        if(sscanf(ligne, "%d;%d;%d;%d;%d;%d;%d;%d;%d",
+        if (sscanf(ligne, "%d;%d;%d;%d;%d;%d;%d;%d;%d",
                   &annee, &id_accident, &id_vehicule,
                   &position, &type_usager, &gravite,
-                  &genre, &annee_naissance, &motif) != 9){
+                  &genre, &annee_naissance, &motif) != 9) {
 
             printf("Erreur de lecture : %s\n", ligne);
             fclose(fichier);
             exit(1);
         }
 
-        if(annee_naissance == 0){
+        if (annee_naissance == 0) {
             continue;
         }
-        if(annee_naissance < 0 || annee_naissance > annee){
+
+        if (annee_naissance < 0 || annee_naissance > annee) {
             printf("Erreur : annee de naissance invalde.\n");
             fclose(fichier);
             exit(1);
         }
 
         int age = annee - annee_naissance;
-
         ChainonAge *p = rechercheAge(liste, age);
 
-        if(p == NULL){
-
+        if (p == NULL) {
             liste = insertionAge(liste, age);
-
             p = rechercheAge(liste, age);
         }
 
@@ -180,51 +181,55 @@ ChainonAge *chargerAgeData(char *nom_fichier){
     }
 
     fclose(fichier);
-
     return liste;
-
-
 }
 
-int effectifAge(ChainonAge *p, int genre, int type_usager){
 
-    if(genre == 1){
+int effectifAge(ChainonAge *p, int genre, int type_usager) {
 
-        if(type_usager == 1){
+    if (genre == 1) {
+
+        if (type_usager == 1) {
             return p->hommes_conducteurs;
         }
-        if(type_usager == 2){
+
+        if (type_usager == 2) {
             return p->hommes_passagers;
         }
-        if(type_usager == 3){
+
+        if (type_usager == 3) {
             return p->hommes_pietons;
         }
 
         return p->nb_hommes;
     }
 
-    if(genre == 2){
+    if (genre == 2) {
 
-        if(type_usager == 1){
+        if (type_usager == 1) {
             return p->femmes_conductrices;
         }
-        if(type_usager == 2){
+
+        if (type_usager == 2) {
             return p->femmes_passageres;
         }
-        if(type_usager == 3){
+
+        if (type_usager == 3) {
             return p->femmes_pietonnes;
         }
 
         return p->nb_femmes;
     }
 
-    if(type_usager == 1){
+    if (type_usager == 1) {
         return p->nb_conducteurs;
     }
-    if(type_usager == 2){
+
+    if (type_usager == 2) {
         return p->nb_passagers;
     }
-    if(type_usager == 3){
+
+    if (type_usager == 3) {
         return p->nb_pietons;
     }
 
@@ -232,53 +237,49 @@ int effectifAge(ChainonAge *p, int genre, int type_usager){
 }
 
 
-int effectifTotal(ChainonAge *liste, int genre, int type_usager){
+int effectifTotal(ChainonAge *liste, int genre, int type_usager) {
 
     int total = 0;
 
-    while(liste != NULL){
-
+    while (liste != NULL) {
         total += effectifAge(liste, genre, type_usager);
-
         liste = liste->suivant;
     }
 
     return total;
 }
 
-void afficherPyramide(ChainonAge *liste, int genre, int type_usager){
+
+void afficherPyramide(ChainonAge *liste, int genre, int type_usager) {
 
     int total = effectifTotal(liste, genre, type_usager);
 
-    if(total == 0){
+    if (total == 0) {
         printf("Aucune personne ne correspond aux filtres.\n");
         return;
     }
 
     printf("\n===== PYRAMIDE DES AGES =====\n");
 
-    while(liste != NULL){
+    while (liste != NULL) {
 
         int effectif = effectifAge(liste, genre, type_usager);
-
         float pourcentage = (effectif * 100.0) / total;
-
         printf("%3d ans | ", liste->age);
 
-        for(int i = 0; i < (int)(pourcentage * 5); i++){
+        for (int i = 0 ; i < (int)(pourcentage * 5) ; i++) {
             printf("*");
         }
 
         printf(" %.2f %%\n", pourcentage);
-
         liste = liste->suivant;
     }
 }
 
 
-void afficherBarre(float pourcentage){
+void afficherBarre(float pourcentage) {
 
-    for(int i = 0; i < (int)(pourcentage * 5); i++){
+    for(int i = 0; i < (int)(pourcentage * 5) ; i++) {
         printf("*");
     }
 
@@ -287,26 +288,21 @@ void afficherBarre(float pourcentage){
 
 
 // Comparaison des hommes et des femmes
-void comparerGenres(ChainonAge *liste, int type_usager){
+void comparerGenres(ChainonAge *liste, int type_usager) {
 
-    int total = effectifTotal(liste, 1, type_usager)
-              + effectifTotal(liste, 2, type_usager);
+    int total = effectifTotal(liste, 1, type_usager) + effectifTotal(liste, 2, type_usager);
 
-    if(total == 0){
+    if (total == 0) {
         printf("Aucune personne ne correspond au filtre.\n");
         return;
     }
 
     printf("\n===== COMPARAISON DES GENRES =====\n");
 
-    while(liste != NULL){
+    while (liste != NULL) {
 
-        float hommes = effectifAge(liste, 1, type_usager)
-                       * 100.0 / total;
-
-        float femmes = effectifAge(liste, 2, type_usager)
-                       * 100.0 / total;
-
+        float hommes = effectifAge(liste, 1, type_usager) * 100.0 / total;
+        float femmes = effectifAge(liste, 2, type_usager) * 100.0 / total;
         printf("\n%d ans\n", liste->age);
 
         printf("Hommes : ");
@@ -316,36 +312,29 @@ void comparerGenres(ChainonAge *liste, int type_usager){
         afficherBarre(femmes);
 
         printf("\n");
-
         liste = liste->suivant;
     }
 }
 
 
 // Comparaison des types d'usagers
-void comparerUsagers(ChainonAge *liste, int genre){
+void comparerUsagers(ChainonAge *liste, int genre) {
 
     int total = effectifTotal(liste, genre, 1)
               + effectifTotal(liste, genre, 2)
               + effectifTotal(liste, genre, 3);
 
-    if(total == 0){
+    if (total == 0) {
         printf("Aucune personne ne correspond au filtre.\n");
         return;
     }
 
     printf("\n===== COMPARAISON DES USAGERS =====\n");
 
-    while(liste != NULL){
-
-        float conducteurs = effectifAge(liste, genre, 1)
-                            * 100.0 / total;
-
-        float passagers = effectifAge(liste, genre, 2)
-                          * 100.0 / total;
-
-        float pietons = effectifAge(liste, genre, 3)
-                        * 100.0 / total;
+    while (liste != NULL) {
+        float conducteurs = effectifAge(liste, genre, 1) * 100.0 / total;
+        float passagers = effectifAge(liste, genre, 2) * 100.0 / total;
+        float pietons = effectifAge(liste, genre, 3) * 100.0 / total;
 
         printf("\n%d ans\n", liste->age);
 
@@ -365,14 +354,14 @@ void comparerUsagers(ChainonAge *liste, int genre){
 }
 
 
-void menuAgeData(ChainonAge *liste){
+void menuAgeData(ChainonAge *liste) {
 
     int choix = 1;
     int mode;
     int genre;
     int type_usager;
 
-    while(choix == 1){
+    while (choix == 1) {
 
         printf("\n===== AGE_DATA =====\n");
 
@@ -380,7 +369,7 @@ void menuAgeData(ChainonAge *liste){
         printf("2 - Comparaison des types d'usagers\n");
         printf("3 - Pyramide avec filtres\n");
 
-        if(scanf("%d", &mode) != 1 || mode < 1 || mode > 3){
+        if (scanf("%d", &mode) != 1 || mode < 1 || mode > 3) {
             printf("Erreur : mode invalide.\n");
             return;
         }
@@ -388,22 +377,20 @@ void menuAgeData(ChainonAge *liste){
         genre = 0;
         type_usager = 0;
 
-        if(mode == 2 || mode == 3){
+        if (mode == 2 || mode == 3) {
 
             printf("\nChoisissez un genre :\n");
             printf("0 - Tous\n");
             printf("1 - Hommes\n");
             printf("2 - Femmes\n");
 
-            if(scanf("%d", &genre) != 1 ||
-               genre < 0 || genre > 2){
-
+            if (scanf("%d", &genre) != 1 || genre < 0 || genre > 2) {
                 printf("Erreur : genre invalide.\n");
                 return;
             }
         }
 
-        if(mode == 1 || mode == 3){
+        if (mode == 1 || mode == 3) {
 
             printf("\nChoisissez un type d'usager :\n");
             printf("0 - Tous\n");
@@ -411,26 +398,21 @@ void menuAgeData(ChainonAge *liste){
             printf("2 - Passagers\n");
             printf("3 - Pietons\n");
 
-            if(scanf("%d", &type_usager) != 1 ||
-               type_usager < 0 || type_usager > 3){
-
+            if (scanf("%d", &type_usager) != 1 || type_usager < 0 || type_usager > 3) {
                 printf("Erreur : type d'usager invalide.\n");
                 return;
             }
         }
 
-        if(mode == 1){
-
+        if (mode == 1) {
             comparerGenres(liste, type_usager);
         }
 
-        else if(mode == 2){
-
+        else if (mode == 2) {
             comparerUsagers(liste, genre);
         }
 
         else{
-
             afficherPyramide(liste, genre, type_usager);
         }
 
@@ -438,9 +420,7 @@ void menuAgeData(ChainonAge *liste){
         printf("1 - Oui\n");
         printf("0 - Non\n");
 
-        if(scanf("%d", &choix) != 1 ||
-           choix < 0 || choix > 1){
-
+        if (scanf("%d", &choix) != 1 || choix < 0 || choix > 1) {
             printf("Erreur : choix invalide.\n");
             return;
         }
@@ -448,22 +428,13 @@ void menuAgeData(ChainonAge *liste){
 }
 
 
-void libererListeAge(ChainonAge *liste){
+void libererListeAge(ChainonAge *liste) {
 
     ChainonAge *tmp;
 
-    while(liste != NULL){
-
+    while (liste != NULL) {
         tmp = liste;
-
         liste = liste->suivant;
-
         free(tmp);
     }
 }
-
-
-    
-
-
-
