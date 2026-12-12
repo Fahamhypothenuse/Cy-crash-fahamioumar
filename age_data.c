@@ -278,7 +278,7 @@ int effectifTotal(ChainonAge *liste, int genre, int type_usager) {
 
 void afficherPyramide(ChainonAge *liste, int genre, int type_usager) {
 
-    int total = effectifTotal(liste, genre, type_usager), effectif, i;
+    int total = effectifTotal(liste, genre, type_usager), effectif;
     float pourcentage;
 
     if (total == 0) {
@@ -301,11 +301,13 @@ void afficherPyramide(ChainonAge *liste, int genre, int type_usager) {
             printf("%3d ans | ", liste->age);
         }
 
-        for (i = 0 ; i < (int)(pourcentage * 5) ; i++) {
-            printf("*");
-        }
+        afficherBarre(pourcentage);
+        printf("\n");
 
-        printf(" %.2f %%\n", pourcentage);
+        if (liste->age == 0) {
+            printf("\n");
+        }
+        
         liste = liste->suivant;
     }
 }
