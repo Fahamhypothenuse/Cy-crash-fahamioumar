@@ -27,7 +27,8 @@ Victime *creerVictime(int age, int genre, int gravite, int type) {
 
 Vehicule *creerVehicule(int id_vehicule, int motif) {
 
-    Vehicule *p = malloc(sizeof(Vehicule));
+    Vehicule *p = NULL;
+    p = malloc(sizeof(Vehicule));
 
     if (p == NULL) {
         printf("Erreur allocation memoire.\n");
@@ -43,8 +44,8 @@ Vehicule *creerVehicule(int id_vehicule, int motif) {
 }
 
 pArbre creerArbre(int annee, int id_accident) {
-
-    pArbre a = malloc(sizeof(Arbre));
+    pArbre a = NULL;
+    a = malloc(sizeof(Arbre));
 
     if (a == NULL) {
         printf("Erreur allocation memoire.\n");
@@ -86,7 +87,7 @@ int max(int a, int b) {
 // Rotation gauche
 pArbre rotationGauche(pArbre a) {
 
-    pArbre pivot;
+    pArbre pivot = NULL;
     int eq_a, eq_p;
 
     pivot = a->fd;
@@ -107,7 +108,7 @@ pArbre rotationGauche(pArbre a) {
 // Rotation droite
 pArbre rotationDroite(pArbre a) {
 
-    pArbre pivot;
+    pArbre pivot = NULL;
     int eq_a, eq_p;
 
     pivot = a->fg;
@@ -275,6 +276,20 @@ Victime *ajouterVictime(Victime *liste, int age, int genre, int gravite, int typ
 pArbre chargerCrashData(char *nom_fichier) {
 
     FILE *fichier = fopen(nom_fichier, "r");
+    Vehicule *v = NULL;
+    pArbre a = NULL;
+    char ligne[1024];
+    int annee;
+    int id_accident;
+    int id_vehicule;
+    int position;
+    int type;
+    int gravite;
+    int genre;
+    int annee_naissance;
+    int motif;
+    int age;
+    pArbre accident = NULL;
 
     if (fichier == NULL) {
         printf("Erreur ouverture du fichier.\n");
@@ -283,21 +298,9 @@ pArbre chargerCrashData(char *nom_fichier) {
 
     printf("Fichier ouvert avec succes !\n\nVeuillez patienter.\n");
 
-    pArbre a = NULL;
-    char ligne[1024];
     fgets(ligne, sizeof(ligne), fichier);
 
     while (fgets(ligne, sizeof(ligne), fichier) != NULL) {
-
-        int annee;
-        int id_accident;
-        int id_vehicule;
-        int position;
-        int type;
-        int gravite;
-        int genre;
-        int annee_naissance;
-        int motif;
 
         if (sscanf(ligne, "%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee, &id_accident, &id_vehicule,
                   &position, &type, &gravite, &genre, &annee_naissance, &motif) != 9) {
@@ -319,8 +322,6 @@ pArbre chargerCrashData(char *nom_fichier) {
             exit(1);
         }
 
-        int age;
-
         if (annee_naissance == 0) {
             age = -1;
         }
@@ -329,7 +330,7 @@ pArbre chargerCrashData(char *nom_fichier) {
             age = annee - annee_naissance;
         }
 
-        pArbre accident = rechercheAccident(a, annee, id_accident);
+        accident = rechercheAccident(a, annee, id_accident);
 
         if (accident == NULL) {
             int h = 0;
@@ -337,7 +338,7 @@ pArbre chargerCrashData(char *nom_fichier) {
             accident = rechercheAccident(a, annee, id_accident);
         }
 
-        Vehicule *v = rechercheVehicule(accident->vehicules, id_vehicule);
+        v = rechercheVehicule(accident->vehicules, id_vehicule);
 
         if (v == NULL) {
             accident->vehicules = ajouterVehicule(accident->vehicules, id_vehicule, motif);
@@ -459,6 +460,12 @@ void afficherType(int type) {
 
 // Affichage d'un accident
 void afficherAccident(pArbre a) {
+    Vehicule *v = NULL;
+    int tid;
+    int tmotif;
+    Victime *tvictimes = NULL;
+    Victime *p = NULL;
+    int numero;
 
     if (a == NULL) {
         printf("Accident introuvable.\n");
@@ -469,11 +476,7 @@ void afficherAccident(pArbre a) {
     printf("Annee : %d\n", a->annee);
     printf("Identifiant : %08d\n", a->id_accident);
 
-    Vehicule *v = a->vehicules;
-
-    int tid;
-    int tmotif;
-    Victime *tvictimes;
+    v = a->vehicules;
 
     while (v != NULL) {
         if (v->suivant != NULL) {
@@ -513,8 +516,8 @@ void afficherAccident(pArbre a) {
         afficherMotif(v->motif);
         printf("\n");
 
-        Victime *p = v->victimes;
-        int numero = 1;
+        p = v->victimes;
+        numero = 1;
 
         while (p != NULL) {
             printf("\nVictime %d\n", numero);
@@ -548,11 +551,11 @@ void menuCrashData(pArbre a) {
 
     int annee = 2005;
     int id_accident;
+    pArbre accident = NULL;
 
     while (annee != 0) {
 
         printf("\n\n\n===== CRASH_DATA =====\n\n");
-
         printf("Saisissez l'Annee de l'accident (2005-2024)\n");
         printf("Ou bien 0 pour quitter le programme.\n\n");
 
@@ -573,7 +576,7 @@ void menuCrashData(pArbre a) {
 
             else {
                 printf("\033[H\033[2J\n\n\n");
-                pArbre accident = rechercheAccident(a, annee, id_accident);
+                accident = rechercheAccident(a, annee, id_accident);
                 afficherAccident(accident);
             }
         }
@@ -586,7 +589,7 @@ void menuCrashData(pArbre a) {
 // Liberation des victimes
 void libererVictimes(Victime *liste) {
 
-    Victime *tmp;
+    Victime *tmp = NULL;
 
     while (liste != NULL) {
 
@@ -600,7 +603,7 @@ void libererVictimes(Victime *liste) {
 // Liberation des vehicules
 void libererVehicules(Vehicule *liste) {
 
-    Vehicule *tmp;
+    Vehicule *tmp = NULL;
 
     while (liste != NULL) {
 
