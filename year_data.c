@@ -77,8 +77,9 @@ void fusion(Accident *tab, int debut, int milieu, int fin) {
     int i = debut;
     int j = milieu + 1;
     int k = 0;
+    Accident *tmp = NULL;
 
-    Accident *tmp = malloc((fin - debut + 1) * sizeof(Accident));
+    tmp = malloc((fin - debut + 1) * sizeof(Accident));
 
     if (tmp == NULL) {
         printf("Erreur allocation memoire.\n");
@@ -151,6 +152,8 @@ int chargerYearData(char *nom_fichier, StatAnnee statistiques[NB_ANNEES]){
     int motif;
     int indice;
     int i;
+    Accident *accidents = NULL;
+    Accident *tmp = NULL;
 
     if (fichier == NULL) {
         printf("Erreur :  impossible d'ouvrir le fichier.\n");
@@ -163,7 +166,7 @@ int chargerYearData(char *nom_fichier, StatAnnee statistiques[NB_ANNEES]){
     capacite = 1024;
     nb = 0;
 
-    Accident *accidents = malloc(capacite * sizeof(Accident));
+    accidents = malloc(capacite * sizeof(Accident));
     if (accidents == NULL) {
         printf("Erreur d'allocation memoire. \n");
         fclose(fichier);
@@ -191,7 +194,7 @@ int chargerYearData(char *nom_fichier, StatAnnee statistiques[NB_ANNEES]){
 
         if (nb == capacite) {
             capacite = capacite * 2;
-            Accident *tmp = realloc(accidents, capacite * sizeof(Accident));
+            tmp = realloc(accidents, capacite * sizeof(Accident));
 
             if (tmp == NULL) {
                 printf("Erreur allocation memoire. \n");
