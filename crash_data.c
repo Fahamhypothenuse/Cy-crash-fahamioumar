@@ -7,8 +7,8 @@
 // FONCTIONS
 
 Victime *creerVictime(int age, int genre, int gravite, int type) {
-
-    Victime *p = malloc(sizeof(Victime));
+    Victime *p = NULL;
+    p = malloc(sizeof(Victime));
 
     if (p == NULL) {
         printf("Erreur allocation memoire.\n");
@@ -277,19 +277,10 @@ pArbre chargerCrashData(char *nom_fichier) {
 
     FILE *fichier = fopen(nom_fichier, "r");
     Vehicule *v = NULL;
-    pArbre a = NULL;
+    pArbre a = NULL, accident = NULL;
     char ligne[1024];
-    int annee;
-    int id_accident;
-    int id_vehicule;
-    int position;
-    int type;
-    int gravite;
-    int genre;
-    int annee_naissance;
-    int motif;
-    int age;
-    pArbre accident = NULL;
+    int annee, id_accident, id_vehicule, position, type, gravite, genre, annee_naissance;
+    int motif, age;
 
     if (fichier == NULL) {
         printf("Erreur ouverture du fichier.\n");
@@ -461,11 +452,8 @@ void afficherType(int type) {
 // Affichage d'un accident
 void afficherAccident(pArbre a) {
     Vehicule *v = NULL;
-    int tid;
-    int tmotif;
-    Victime *tvictimes = NULL;
-    Victime *p = NULL;
-    int numero;
+    int tid, tmotif, numero;
+    Victime *tvictimes = NULL, *p = NULL;
 
     if (a == NULL) {
         printf("Accident introuvable.\n");
@@ -549,8 +537,7 @@ void afficherAccident(pArbre a) {
 
 void menuCrashData(pArbre a) {
 
-    int annee = 2005;
-    int id_accident;
+    int annee = 2005, id_accident;
     pArbre accident = NULL;
 
     while (annee != 0) {
