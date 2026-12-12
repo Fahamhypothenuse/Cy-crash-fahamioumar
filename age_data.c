@@ -7,6 +7,23 @@
 // FONCTIONS
 
 ChainonAge *creationChainonAge(int age) {
+    /*
+
+	entrée :
+		- int age : l'âge associé au chainon
+
+	sortie :
+		- ChainonAge * : un pointeur vers le nouveau chainon créé
+
+	description :
+
+		Cette fonction alloue dynamiquement un chainon de la liste des âges, initialise 
+        son âge, met tous ses compteurs (hommes, femmes, conducteurs, passagers, 
+        piétons et leurs croisements) à 0 et son pointeur suivant à NULL. 
+        
+        Si l'allocation échoue, le programme s'arrête.
+
+	*/
 
     ChainonAge *p = NULL;
     p = malloc(sizeof(ChainonAge));
@@ -39,6 +56,7 @@ ChainonAge *creationChainonAge(int age) {
 }
 
 
+// Recherche d'un Age
 ChainonAge *rechercheAge(ChainonAge *liste, int age) {
 
     while (liste != NULL) {
@@ -55,6 +73,23 @@ ChainonAge *rechercheAge(ChainonAge *liste, int age) {
 
 
 ChainonAge *insertionAge(ChainonAge *liste, int age) {
+    /*
+
+	entrée :
+		- ChainonAge *liste : la liste chaînée des âges (triée par âge croissant)
+		- int age : l'âge du chainon à insérer
+
+	sortie :
+		- ChainonAge * : la tête de la liste après insertion
+
+	description :
+
+		Cette fonction crée un nouveau chainon pour l'âge donné et l'insère à sa place 
+        dans la liste, de façon à conserver l'ordre croissant des âges. 
+        
+        Elle retourne la tête de la liste, qui change si l'insertion se fait au début.
+
+	*/
 
     ChainonAge *p = NULL, *courant = NULL;
 
@@ -79,6 +114,24 @@ ChainonAge *insertionAge(ChainonAge *liste, int age) {
 
 
 void actualiserStatsAge(ChainonAge *p, int genre, int type_usager) {
+    /*
+
+	entrée :
+		- ChainonAge *p : le chainon de l'âge à mettre à jour
+		- int genre : le genre de la personne (1 : homme, 2 : femme)
+		- int type_usager : le type d'usager (1 : conducteur, 2 : passager, 3 : piéton)
+
+	sortie :
+		- aucune
+
+	description :
+
+		Cette procédure incrémente les compteurs du chainon p en fonction du genre et du 
+        type d'usager : 
+        
+        le compteur du genre, le compteur du type d'usager et le compteur croisant les deux.
+
+	*/
 
     switch (genre) {
         case 1:
@@ -155,6 +208,26 @@ void actualiserStatsAge(ChainonAge *p, int genre, int type_usager) {
 
 
 ChainonAge *chargerAgeData(char *nom_fichier) {
+    /*
+
+	entrée :
+		- char *nom_fichier : le nom du fichier CSV à lire
+
+	sortie :
+		- ChainonAge * : la tête de la liste chaînée des âges
+
+	description :
+
+		Cette fonction ouvre le fichier, ignore la ligne d'en-tête puis lit chaque ligne. 
+        
+        Les lignes sans année de naissance sont ignorées.
+
+		Pour les autres, elle calcule l'âge, crée le chainon correspondant s'il n'existe pas 
+        encore dans la liste (triée par âge croissant) et met à jour ses statistiques. 
+        
+        En cas d'erreur, le programme s'arrête.
+
+	*/
 
     FILE *fichier = NULL;
     ChainonAge *liste = NULL, *p = NULL;
@@ -205,19 +278,36 @@ ChainonAge *chargerAgeData(char *nom_fichier) {
     }
 
     if (ferror(fichier)) {
-    printf("Erreur pendant la lecture du fichier.\n");
-    fclose(fichier);
-    exit(1);
-}
+        printf("Erreur pendant la lecture du fichier.\n");
+        fclose(fichier);
+        exit(1);
+    }
 
-printf("Lecture terminee.\n");
-fclose(fichier);
-return liste;
+    printf("Lecture terminee.\n");
+    fclose(fichier);
+    return liste;
 }
 
 
 int effectifAge(ChainonAge *p, int genre, int type_usager) {
-    
+    /*
+
+	entrée :
+		- ChainonAge *p : le chainon d'un âge
+		- int genre : le filtre de genre (1 : hommes, 2 : femmes, autre : tous)
+		- int type_usager : le filtre de type d'usager (1 : conducteurs, 2 : passagers, 
+          3 : piétons, autre : tous)
+
+	sortie :
+		- le nombre de personnes de cet âge correspondant aux filtres
+
+	description :
+
+		Cette fonction retourne le compteur du chainon p correspondant à la combinaison 
+        de filtres genre et type_usager.
+
+	*/
+
     switch (genre) {
         case 1:
             switch (type_usager) {
@@ -270,6 +360,23 @@ int effectifAge(ChainonAge *p, int genre, int type_usager) {
 
 
 int effectifTotal(ChainonAge *liste, int genre, int type_usager) {
+    /*
+
+	entrée :
+		- ChainonAge *liste : la liste chaînée des âges
+		- int genre : le filtre de genre (1 : hommes, 2 : femmes, autre : tous)
+		- int type_usager : le filtre de type d'usager (1 : conducteurs, 2 : passagers, 
+          3 : piétons, autre : tous)
+
+	sortie :
+		- le nombre total de personnes correspondant aux filtres, tous âges confondus
+
+	description :
+
+		Cette fonction parcourt la liste et additionne l'effectif de chaque âge pour 
+        les filtres donnés.
+
+	*/
 
     int total = 0;
 
@@ -283,6 +390,26 @@ int effectifTotal(ChainonAge *liste, int genre, int type_usager) {
 
 
 void afficherPyramide(ChainonAge *liste, int genre, int type_usager) {
+    /*
+
+	entrée :
+		- ChainonAge *liste : la liste chaînée des âges
+		- int genre : le filtre de genre (1 : hommes, 2 : femmes, 0 : tous)
+		- int type_usager : le filtre de type d'usager (1 : conducteurs, 2 : passagers,
+          3 : piétons, 0 : tous)
+
+	sortie :
+		- aucune
+
+	description :
+
+		Cette procédure affiche la pyramide des âges : pour chaque âge, elle calcule 
+        le pourcentage de personnes correspondant aux filtres par rapport au total, 
+        puis affiche une barre proportionnelle. 
+        
+        Si aucune personne ne correspond aux filtres, un message est affiché.
+
+	*/
 
     int total = effectifTotal(liste, genre, type_usager), effectif;
     float pourcentage;
@@ -319,6 +446,7 @@ void afficherPyramide(ChainonAge *liste, int genre, int type_usager) {
 }
 
 
+// Affichage barre et pourcentage
 void afficherBarre(float pourcentage) {
 
     int i;
@@ -331,8 +459,26 @@ void afficherBarre(float pourcentage) {
 }
 
 
-// Comparaison des hommes et des femmes
 void comparerGenres(ChainonAge *liste, int type_usager) {
+    /*
+
+	entrée :
+		- ChainonAge *liste : la liste chaînée des âges
+		- int type_usager : le filtre de type d'usager (1 : conducteurs, 2 : passagers, 
+          3 : piétons, 0 : tous)
+
+	sortie :
+		- aucune
+
+	description :
+		
+        Cette procédure affiche, pour chaque âge, deux barres : le pourcentage d'hommes 
+        et le pourcentage de femmes (par rapport au total hommes + femmes) correspondant 
+        au type d'usager choisi. 
+        
+        Si aucune personne ne correspond au filtre, un message est affiché.
+
+	*/
 
     int total = effectifTotal(liste, 1, type_usager) + effectifTotal(liste, 2, type_usager);
     float hommes, femmes;
@@ -369,8 +515,25 @@ void comparerGenres(ChainonAge *liste, int type_usager) {
 }
 
 
-// Comparaison des types d'usagers
 void comparerUsagers(ChainonAge *liste, int genre) {
+    /*
+
+	entrée :
+		- ChainonAge *liste : la liste chaînée des âges
+		- int genre : le filtre de genre (1 : hommes, 2 : femmes, 0 : tous)
+
+	sortie :
+		- aucune
+
+	description :
+
+		Cette procédure affiche, pour chaque âge, trois barres : le pourcentage de 
+        conducteurs, de passagers et de piétons (par rapport au total des trois types) 
+        correspondant au genre choisi.
+		
+        Si aucune personne ne correspond au filtre, un message est affiché.
+
+	*/
 
     int total = effectifTotal(liste, genre, 1) + effectifTotal(liste, genre, 2)
               + effectifTotal(liste, genre, 3);
@@ -407,6 +570,25 @@ void comparerUsagers(ChainonAge *liste, int genre) {
 
 
 void menuAgeData(ChainonAge *liste) {
+    /*
+
+	entrée :
+		- ChainonAge *liste : la liste chaînée des âges
+
+	sortie :
+		- aucune
+
+	description :
+
+		Cette procédure affiche le menu du programme age_data : comparaison des genres, 
+        comparaison des types d'usagers ou pyramide avec filtres. 
+        
+        Selon le mode choisi, elle demande à l'utilisateur le genre et/ou le type d'usager, 
+        vérifie les saisies puis appelle l'affichage correspondant. 
+        
+        Elle se répète jusqu'à ce que l'utilisateur saisisse 0 pour quitter.
+
+	*/
 
     int mode = 1, genre, type_usager;
 
@@ -424,6 +606,7 @@ void menuAgeData(ChainonAge *liste) {
             if (mode == EOF) {
                return;
             }
+
             printf("\033[H\033[2J\n\n\n");
             printf("Erreur : mode invalide.\n");
         }
@@ -445,8 +628,9 @@ void menuAgeData(ChainonAge *liste) {
                     while (((genre = getchar()) != '\n') && (genre != EOF)) {}
 
                     if (genre == EOF) {
-                    return;
+                        return;
                     }
+
                     printf("\033[H\033[2J\n\n\n");
                     printf("Erreur : genre invalide.\n");
                 }
@@ -471,6 +655,7 @@ void menuAgeData(ChainonAge *liste) {
                     if (type_usager == EOF) {
                         return;
                     }
+
                     printf("\033[H\033[2J\n\n\n");
                     printf("Erreur : type d'usager invalide.\n");
                 }
@@ -492,6 +677,7 @@ void menuAgeData(ChainonAge *liste) {
 }
 
 
+// Libération de la liste des Ages
 void libererListeAge(ChainonAge *liste) {
 
     ChainonAge *tmp = NULL;
