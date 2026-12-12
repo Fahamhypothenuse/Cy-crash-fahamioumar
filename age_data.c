@@ -414,6 +414,10 @@ void menuAgeData(ChainonAge *liste) {
 
         if (scanf("%d", &mode) != 1 || mode < 0 || mode > 3) {
             while (((mode = getchar()) != '\n') && (mode != EOF)) {}
+
+            if (mode == EOF) {
+               return;
+            }
             printf("\033[H\033[2J\n\n\n");
             printf("Erreur : mode invalide.\n");
         }
