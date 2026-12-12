@@ -7,6 +7,27 @@
 // FONCTIONS
 
 Victime *creerVictime(int age, int genre, int gravite, int type) {
+    /*
+
+	entrée :
+		- int age : l'âge de la victime (-1 si non renseigné)
+		- int genre : le genre de la victime (1 : homme, 2 : femme)
+		- int gravite : la gravité des blessures (1 à 4)
+		- int type : le type d'usager (1 : conducteur, 2 : passager, 3 : piéton)
+
+	sortie :
+		- Victime * : un pointeur vers la nouvelle victime créée
+
+	description :
+
+		Cette fonction alloue dynamiquement une structure Victime, initialise
+		ses champs avec les valeurs passées en paramètre et met son pointeur
+		suivant à NULL. 
+        
+        Si l'allocation échoue, le programme s'arrête.
+
+	*/
+
     Victime *p = NULL;
     p = malloc(sizeof(Victime));
 
@@ -26,6 +47,24 @@ Victime *creerVictime(int age, int genre, int gravite, int type) {
 
 
 Vehicule *creerVehicule(int id_vehicule, int motif) {
+    /*
+
+	entrée :
+		- int id_vehicule : l'identifiant du véhicule
+		- int motif : le motif du trajet (1 à 6)
+
+	sortie :
+		- Vehicule * : un pointeur vers le nouveau véhicule créé
+
+	description :
+
+		Cette fonction alloue dynamiquement une structure Vehicule, initialise
+		son identifiant et son motif, et met sa liste de victimes ainsi que
+		son pointeur suivant à NULL. 
+        
+        Si l'allocation échoue, le programme s'arrête.
+
+	*/
 
     Vehicule *p = NULL;
     p = malloc(sizeof(Vehicule));
@@ -43,7 +82,30 @@ Vehicule *creerVehicule(int id_vehicule, int motif) {
     return p;
 }
 
+
 pArbre creerArbre(int annee, int id_accident) {
+    /*
+
+	entrée :
+		- int annee : l'année de l'accident
+		- int id_accident : l'identifiant de l'accident
+
+	sortie :
+		- pArbre : un pointeur vers le nouveau noeud créé
+
+	description :
+
+		Cette fonction alloue dynamiquement un noeud de l'arbre AVL. 
+        
+        La clé du noeud (elmt) est calculée à partir de l'année et de l'identifiant
+		de l'accident (annee * ID_MAX + id_accident). 
+        
+        La liste de véhicules est vide, l'équilibre vaut 0 et les deux fils sont à NULL. 
+        
+        Si l'allocation échoue, le programme s'arrête.
+
+	*/
+
     pArbre a = NULL;
     a = malloc(sizeof(Arbre));
 
@@ -172,8 +234,31 @@ pArbre equilibrerAVL(pArbre a) {
 }
 
 
-// Insertion AVL
 pArbre insertionAVL(pArbre a, int annee, int id_accident, int *h) {
+    /*
+
+	entrée :
+		- pArbre a : la racine de l'arbre dans lequel insérer
+		- int annee : l'année de l'accident à insérer
+		- int id_accident : l'identifiant de l'accident à insérer
+		- int *h : un pointeur vers la variation de hauteur de l'arbre
+		           (modifié par la fonction)
+
+	sortie :
+		- pArbre : la racine de l'arbre après insertion et rééquilibrage
+
+	description :
+
+		Cette fonction insère récursivement un accident dans l'arbre AVL,
+		ordonné selon la clé annee * ID_MAX + id_accident. 
+        
+        Si la clé existe déjà, rien n'est inséré et *h vaut 0. 
+        
+        Au retour de chaque appel récursif, le facteur d'équilibre est mis à jour, 
+        le noeud est rééquilibré si nécessaire, et *h est actualisé pour indiquer
+		si la hauteur du sous-arbre a changé.
+
+	*/
 
     long long e = annee * ID_MAX + id_accident;
 
@@ -214,8 +299,25 @@ pArbre insertionAVL(pArbre a, int annee, int id_accident, int *h) {
 }
 
 
-// Recherche d'un accident
 pArbre rechercheAccident(pArbre a, int annee, int id_accident) {
+    /*
+
+	entrée :
+		- pArbre a : la racine de l'arbre dans lequel chercher
+		- int annee : l'année de l'accident recherché
+		- int id_accident : l'identifiant de l'accident recherché
+
+	sortie :
+		- pArbre : le noeud correspondant à l'accident, ou NULL s'il
+		           n'existe pas
+
+	description :
+		Cette fonction parcourt l'arbre AVL de façon itérative en comparant
+		la clé recherchée (annee * ID_MAX + id_accident) à celle de chaque
+		noeud, et descend à gauche ou à droite jusqu'à trouver l'accident
+		ou atteindre une feuille.
+
+	*/
 
     long long e = annee * ID_MAX + id_accident;
 
@@ -274,8 +376,31 @@ Victime *ajouterVictime(Victime *liste, int age, int genre, int gravite, int typ
 }
 
 
-// Chargement des accidents
 pArbre chargerCrashData(char *nom_fichier) {
+    /*
+
+	entrée :
+		- char *nom_fichier : le nom du fichier CSV à lire
+
+	sortie :
+		- pArbre : la racine de l'arbre AVL contenant tous les accidents
+
+	description :
+
+		Cette fonction ouvre le fichier, ignore la ligne d'en-tête puis
+		lit chaque ligne et vérifie la validité des données (format, année,
+		identifiant, année de naissance). 
+        
+        Elle calcule l'âge de la victime (-1 si l'année de naissance n'est 
+        pas renseignée). 
+        
+        Si l'accident n'existe pas encore dans l'arbre, il y est inséré ; 
+        si le véhicule n'existe pas encore dans l'accident, il est ajouté ; 
+        enfin la victime est ajoutée au véhicule. 
+        
+        En cas d'erreur, le programme s'arrête.
+
+	*/
 
     FILE *fichier = NULL;
     Vehicule *v = NULL;
@@ -402,10 +527,17 @@ void afficherGravite(int gravite) {
 
 
 // Affichage du motif du trajet
-
 void afficherMotif(int motif) {
 
     switch (motif) {
+        case -1:
+            printf("Non renseigne");
+            break;
+
+        case 0:
+            printf("Non renseigne");
+            break;
+
         case 1:
             printf("Domicile - Travail");
             break;
@@ -427,12 +559,7 @@ void afficherMotif(int motif) {
             break;
 
         default:
-            if (motif >= 6) {
-                printf("Autre");
-            }
-            else {
-                printf("Non renseigne");
-            }
+            printf("Autre");
             break;
     }
 }
@@ -462,8 +589,29 @@ void afficherType(int type) {
 }
 
 
-// Affichage d'un accident
 void afficherAccident(pArbre a) {
+    /*
+
+	entrée :
+		- pArbre a : le noeud de l'accident à afficher
+
+	sortie :
+		- aucune
+
+	description :
+
+		Cette procédure affiche les informations d'un accident. 
+        
+        Si a vaut NULL, elle affiche "Accident introuvable". 
+        
+        Sinon, elle commence par trier la liste des véhicules par 
+        identifiant croissant (en échangeant le contenu des chainons), 
+        puis affiche l'année, l'identifiant de l'accident et, pour chaque véhicule, 
+        son identifiant, son motif et la liste de ses victimes (âge, genre,
+		gravité et type).
+
+	*/
+
     Vehicule *v = NULL;
     int tid, tmotif, numero;
     Victime *tvictimes = NULL, *p = NULL;
@@ -555,6 +703,23 @@ void afficherAccident(pArbre a) {
 
 
 void menuCrashData(pArbre a) {
+    /*
+
+	entrée :
+		- pArbre a : la racine de l'arbre AVL des accidents
+
+	sortie :
+		- aucune
+
+	description :
+
+		Cette procédure affiche un menu qui demande à l'utilisateur
+		l'année puis l'identifiant d'un accident, vérifie les saisies,
+		recherche l'accident dans l'arbre et l'affiche. 
+        
+        Elle se répète jusqu'à ce que l'utilisateur saisisse 0 pour quitter.
+
+	*/
 
     int annee = ANNEE_MIN, id_accident;
     pArbre accident = NULL;
@@ -571,6 +736,7 @@ void menuCrashData(pArbre a) {
             if (annee == EOF) {
                 return;
             }
+
             printf("\033[H\033[2J\n\n\n");
             printf("Erreur : annee invalide.\n");
         }
@@ -579,11 +745,12 @@ void menuCrashData(pArbre a) {
             printf("Identifiant de l'accident : ");
 
             if (scanf("%d", &id_accident) != 1 || id_accident < 0 || id_accident >= ID_MAX) {
-               while (((id_accident = getchar()) != '\n') && (id_accident != EOF)) {}
+                while (((id_accident = getchar()) != '\n') && (id_accident != EOF)) {}
 
-               if (id_accident == EOF) {
+                if (id_accident == EOF) {
                    return;
-               }
+                }
+
                 printf("\033[H\033[2J\n\n\n");
                 printf("Erreur : identifiant invalide.\n");
             }
