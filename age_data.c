@@ -437,6 +437,10 @@ void menuAgeData(ChainonAge *liste) {
 
                 if (scanf("%d", &genre) != 1 || genre < 0 || genre > 2) {
                     while (((genre = getchar()) != '\n') && (genre != EOF)) {}
+
+                    if (genre == EOF) {
+                    return;
+                    }
                     printf("\033[H\033[2J\n\n\n");
                     printf("Erreur : genre invalide.\n");
                 }
@@ -457,6 +461,10 @@ void menuAgeData(ChainonAge *liste) {
 
                 if (scanf("%d", &type_usager) != 1 || type_usager < 0 || type_usager > 3) {
                     while (((type_usager = getchar()) != '\n') && (type_usager != EOF)) {}
+
+                    if (type_usager == EOF) {
+                        return;
+                    }
                     printf("\033[H\033[2J\n\n\n");
                     printf("Erreur : type d'usager invalide.\n");
                 }
