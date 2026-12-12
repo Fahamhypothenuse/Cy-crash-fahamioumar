@@ -7,6 +7,21 @@
 // FONCTIONS
 
 void initialiserStats(StatAnnee tab[NB_ANNEES]) {
+    /*
+
+	entrée :
+		- StatAnnee tab[NB_ANNEES] : le tableau des statistiques par année
+
+	sortie :
+		- aucune
+
+	description :
+
+		Cette procédure met à 0 tous les compteurs (accidents, indemnes, morts, 
+        blessés graves, blessés légers) de chaque année du tableau.
+
+	*/
+
     int i;
 
     for (i = 0 ; i < NB_ANNEES ; i++) {
@@ -20,6 +35,21 @@ void initialiserStats(StatAnnee tab[NB_ANNEES]) {
 
 
 void afficherStatsAnnee(StatAnnee tab[NB_ANNEES], int annee) {
+    /*
+
+	entrée :
+		- StatAnnee tab[NB_ANNEES] : le tableau des statistiques par année
+		- int annee : l'année dont on veut afficher les statistiques
+
+	sortie :
+		- aucune
+
+	description :
+
+		Cette procédure vérifie que l'année est valide, puis affiche le nombre d'accidents, 
+        d'indemnes, de morts, de blessés graves et de blessés légers de cette année.
+
+	*/
 
     int indice;
 
@@ -40,6 +70,22 @@ void afficherStatsAnnee(StatAnnee tab[NB_ANNEES], int annee) {
 
 
 void menuYearData(StatAnnee tab[NB_ANNEES]) {
+    /*
+
+	entrée :
+		- StatAnnee tab[NB_ANNEES] : le tableau des statistiques par année
+
+	sortie :
+		- aucune
+
+	description :
+
+		Cette procédure demande à l'utilisateur une année, vérifie la saisie et affiche 
+        les statistiques correspondantes. 
+        
+        Elle se répète jusqu'à ce que l'utilisateur saisisse 0 pour quitter.
+
+	*/
 
     int annee = ANNEE_MIN;
 
@@ -50,9 +96,11 @@ void menuYearData(StatAnnee tab[NB_ANNEES]) {
 
         if (scanf("%d", &annee) != 1) {
             while (((annee = getchar()) != '\n') && (annee != EOF)) {}
+
             if (annee == EOF) {
                 return;
             }
+
             printf("\033[H\033[2J\n\n\n");
             printf("Erreur : saisie invalide.\n");
         }
@@ -60,9 +108,11 @@ void menuYearData(StatAnnee tab[NB_ANNEES]) {
         else if (annee != 0) {
             if (annee < ANNEE_MIN || annee > ANNEE_MAX) {
                 while (((annee = getchar()) != '\n') && (annee != EOF)) {}
+
                 if (annee == EOF) {
                     return;
                 }
+                
                 printf("\033[H\033[2J\n\n\n");
                 printf("Erreur : annee invalide.\n");
             }
@@ -79,6 +129,28 @@ void menuYearData(StatAnnee tab[NB_ANNEES]) {
 
 
 void fusion(Accident *tab, int debut, int milieu, int fin) {
+    /*
+
+	entrée :
+		- Accident *tab : le tableau d'accidents à trier
+		- int debut : l'indice de début de la première moitié
+		- int milieu : l'indice de fin de la première moitié
+		- int fin : l'indice de fin de la deuxième moitié
+
+	sortie :
+		- aucune
+
+	description :
+
+		Cette procédure fusionne les deux moitiés déjà triées [debut, milieu] et 
+        [milieu + 1, fin] du tableau en une seule portion triée par année puis par 
+        identifiant d'accident croissants.
+
+		Elle utilise un tableau temporaire alloué dynamiquement. 
+        
+        Si l'allocation échoue, le programme s'arrête.
+
+	*/
 
     int i = debut, j = milieu + 1, k = 0;
     Accident *tmp = NULL;
@@ -128,6 +200,24 @@ void fusion(Accident *tab, int debut, int milieu, int fin) {
 
 
 void triFusion(Accident *tab, int debut, int fin) {
+    /*
+
+	entrée :
+		- Accident *tab : le tableau d'accidents à trier
+		- int debut : l'indice du premier élément à trier
+		- int fin : l'indice du dernier élément à trier
+
+	sortie :
+		- aucune
+
+	description :
+
+		Cette procédure trie récursivement le tableau entre les indices debut et fin 
+        selon la méthode du tri fusion : elle coupe la portion en deux, trie chaque 
+        moitié puis les fusionne.
+
+	*/
+
     int milieu;
 
     if (debut < fin) {
@@ -139,7 +229,31 @@ void triFusion(Accident *tab, int debut, int fin) {
 }
 
 
-int chargerYearData(char *nom_fichier, StatAnnee statistiques[NB_ANNEES]){
+int chargerYearData(char *nom_fichier, StatAnnee statistiques[NB_ANNEES]) {
+    /*
+
+	entrée :
+		- char *nom_fichier : le nom du fichier CSV à lire
+		- StatAnnee statistiques[NB_ANNEES] : le tableau des statistiques par année 
+          (modifié par la fonction)
+
+	sortie :
+		- 0 si le chargement s'est bien passé, 1 en cas d'erreur
+
+	description :
+
+		Cette fonction lit le fichier ligne par ligne (en ignorant l'en-tête) et 
+        vérifie la validité des données. 
+        
+        Pour chaque ligne, elle enregistre l'année et l'identifiant de l'accident dans un
+		tableau dynamique dont la capacité double quand il est plein, et incrémente le 
+        compteur de gravité correspondant (indemnes, morts, blessés graves ou légers) 
+        de l'année concernée. 
+        
+        Elle trie ensuite le tableau avec le tri fusion et compte chaque accident distinct
+		une seule fois par année, puisqu'un même accident apparaît sur plusieurs lignes.
+
+	*/
     
     FILE *fichier = NULL;
     int id_accident, id_vehicule, position, type_usager, gravite, genre, annee_naissance, motif;

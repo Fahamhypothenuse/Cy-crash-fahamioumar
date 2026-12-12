@@ -12,7 +12,7 @@ Pour compiler ou recompiler le programme, se placer sur le terminal dans le rép
 make
 
 
-Pour nettoyer les fichiers de compilation, exécuter la commande :
+Pour nettoyer les fichiers de compilation (crashTech inclus), exécuter la commande :
 
 make clean
 
@@ -44,4 +44,4 @@ exemple :
 
 - Le mode AGE_DATA affiche les statistiques des victimes par rapport à leur âge
 
-- Le mode CRASH_DATA affiche les données d'un accident dont l'année et le numéro sont saisis par l'utilisateur
+- Le mode CRASH_DATA affiche les données d'un accident dont l'année et l'identifiant sont saisis par l'utilisateur
