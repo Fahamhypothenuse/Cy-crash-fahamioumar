@@ -230,8 +230,15 @@ int chargerYearData(char *nom_fichier, StatAnnee statistiques[NB_ANNEES]){
         }
     }
 
+    if (ferror(fichier)) {
+    printf("Erreur pendant la lecture du fichier.\n");
+    free(accidents);
     fclose(fichier);
-    triFusion(accidents, 0, nb - 1);
+    return 1;
+}
+
+fclose(fichier);
+triFusion(accidents, 0, nb - 1);
 
     for (i = 0; i < nb; i++) {
         if (i == 0 || accidents[i].annee != accidents[i-1].annee ||
