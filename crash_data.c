@@ -358,16 +358,18 @@ pArbre chargerCrashData(char *nom_fichier) {
 // Affichage du genre
 void afficherGenre (int genre) {
 
-    if (genre == 1) {
-        printf("Homme");
-    }
+    switch (genre) {
+        case 1:
+            printf("Homme");
+            break;
 
-    else if (genre == 2) {
-        printf("Femme");
-    }
+        case 2:
+            printf("Femme");
+            break;
 
-    else {
-        printf("Non renseigne");
+        default:
+            printf("Non renseigne");
+            break;
     }
 }
 
@@ -375,24 +377,26 @@ void afficherGenre (int genre) {
 // Affichage de la gravite
 void afficherGravite(int gravite) {
 
-    if (gravite == 1) {
-        printf("Indemne");
-    }
-
-    else if (gravite == 2) {
-        printf("Decede");
-    }
-
-    else if (gravite == 3) {
-        printf("Blesse grave");
-    }
-
-    else if (gravite == 4) {
-        printf("Blesse leger");
-    }
-
-    else {
-        printf("Non renseigne");
+    switch (gravite) {
+        case 1:
+            printf("Indemne");
+            break;
+        
+        case 2:
+            printf("Decede");
+            break;
+        
+        case 3:
+            printf("Blesse grave");
+            break;
+        
+        case 4:
+            printf("Blesse leger");
+            break;
+        
+        default:
+            printf("Non renseigne");
+            break;
     }
 }
 
@@ -400,32 +404,34 @@ void afficherGravite(int gravite) {
 // Affichage du motif du trajet
 void afficherMotif(int motif) {
 
-    if (motif == 1) {
-        printf("Domicile - Travail");
-    }
-
-    else if (motif == 2) {
-        printf("Domicile - Ecole");
-    }
-
-    else if (motif == 3) {
-        printf("Courses");
-    }
-
-    else if (motif == 4) {
-        printf("Deplacement professionnel");
-    }
-
-    else if (motif == 5) {
-        printf("Loisirs");
-    }
-
-    else if (motif >= 6) {
-        printf("Autre");
-    }
-
-    else {
-        printf("Non renseigne");
+    switch (motif) {
+        case 1:
+            printf("Domicile - Travail");
+            break;
+        
+        case 2:
+            printf("Domicile - Ecole");
+            break;
+        
+        case 3:
+            printf("Courses");
+            break;
+        
+        case 4:
+            printf("Deplacement professionnel");
+            break;
+        
+        case 5:
+            printf("Loisirs");
+            break;
+        
+        case 6:
+            printf("Autre");
+            break;
+        
+        default:
+            printf("Non renseigne");
+            break;
     }
 }
 

@@ -80,48 +80,76 @@ ChainonAge *insertionAge(ChainonAge *liste, int age) {
 
 void actualiserStatsAge(ChainonAge *p, int genre, int type_usager) {
 
-    if (genre == 1) {
-        p->nb_hommes++;
+    switch (genre) {
+        case 1:
+            p->nb_hommes++;
+            break;
+
+        case 2:
+            p->nb_femmes++;
+            break;
+
+        default:
+            break;
     }
 
-    else if (genre == 2) {
-        p->nb_femmes++;
-    }
+    switch (type_usager) {
+        case 1:
+            p->nb_conducteurs++;
 
-    if (type_usager == 1) {
-        p->nb_conducteurs++;
+            switch (genre) {
+                case 1:
+                    p->hommes_conducteurs++;
+                    break;
+                
+                case 2:
+                    p->femmes_conductrices++;
+                    break;
 
-        if (genre == 1) {
-            p->hommes_conducteurs++;
-        }
+                default:
+                    break;
+            }
+            break;
 
-        else if (genre == 2) {
-            p->femmes_conductrices++;
-        }
-    }
 
-    else if (type_usager == 2) {
-        p->nb_passagers++;
+        case 2:
+            p->nb_passagers++;
 
-        if (genre == 1) {
-            p->hommes_passagers++;
-        }
+            switch (genre) {
+                case 1:
+                    p->hommes_passagers++;
+                    break;
+                
+                case 2:
+                    p->femmes_passageres++;
+                    break;
 
-        else if (genre == 2) {
-            p->femmes_passageres++;
-        }
-    }
+                default:
+                    break;
+            }
+            break;
 
-    else if (type_usager == 3) {
-        p->nb_pietons++;
 
-        if (genre == 1) {
-            p->hommes_pietons++;
-        }
+        case 3:
+            p->nb_pietons++;
 
-        else if(genre == 2) {
-            p->femmes_pietonnes++;
-        }
+            switch (genre) {
+                case 1:
+                    p->hommes_pietons++;
+                    break;
+
+                case 2:
+                    p->femmes_pietonnes++;
+                    break;
+
+                default:
+                    break;
+            }
+            break;
+
+
+        default:
+            break;
     }
 }
 
@@ -183,54 +211,55 @@ ChainonAge *chargerAgeData(char *nom_fichier) {
 
 
 int effectifAge(ChainonAge *p, int genre, int type_usager) {
+    
+    switch (genre) {
+        case 1:
+            switch (type_usager) {
+                case 1:
+                    return p->hommes_conducteurs;
 
-    if (genre == 1) {
+                case 2:
+                    return p->hommes_passagers;
 
-        if (type_usager == 1) {
-            return p->hommes_conducteurs;
-        }
+                case 3:
+                    return p->hommes_pietons;
 
-        if (type_usager == 2) {
-            return p->hommes_passagers;
-        }
+                default:
+                    return p->nb_hommes;
+            }
+        
 
-        if (type_usager == 3) {
-            return p->hommes_pietons;
-        }
+        case 2:
+            switch (type_usager) {
+                case 1:
+                    return p->femmes_conductrices;
 
-        return p->nb_hommes;
-    }
+                case 2:
+                    return p->femmes_passageres;
 
-    if (genre == 2) {
+                case 3:
+                    return p->femmes_pietonnes;
 
-        if (type_usager == 1) {
-            return p->femmes_conductrices;
-        }
+                default:
+                    return p->nb_femmes;
+            }
+        
 
-        if (type_usager == 2) {
-            return p->femmes_passageres;
-        }
+        default:
+            switch (type_usager) {
+                case 1:
+                    return p->nb_conducteurs;
 
-        if (type_usager == 3) {
-            return p->femmes_pietonnes;
-        }
+                case 2:
+                    return p->nb_passagers;
 
-        return p->nb_femmes;
-    }
+                case 3:
+                    return p->nb_pietons;
 
-    if (type_usager == 1) {
-        return p->nb_conducteurs;
-    }
-
-    if (type_usager == 2) {
-        return p->nb_passagers;
-    }
-
-    if (type_usager == 3) {
-        return p->nb_pietons;
-    }
-
-    return p->nb_conducteurs + p->nb_passagers + p->nb_pietons;
+                default:
+                    return p->nb_conducteurs + p->nb_passagers + p->nb_pietons;
+            }
+    }    
 }
 
 

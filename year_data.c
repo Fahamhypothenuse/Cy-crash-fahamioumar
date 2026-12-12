@@ -198,21 +198,26 @@ int chargerYearData(char *nom_fichier, StatAnnee statistiques[NB_ANNEES]){
         accidents[nb].id_accident = id_accident;
 
         nb++;
-        
-        if (gravite == 1) {
-            statistiques[indice].nb_indemnes++;
-        }
 
-        else if (gravite == 2) {
-            statistiques[indice].nb_morts++;
-        }
+        switch (gravite) {
+            case 1:
+                statistiques[indice].nb_indemnes++;
+                break;
+            
+            case 2:
+                statistiques[indice].nb_morts++;
+                break;
+            
+            case 3:
+                statistiques[indice].nb_blesses_graves++;
+                break;
 
-        else if (gravite == 3) {
-            statistiques[indice].nb_blesses_graves++;
-        }
+            case 4:
+                statistiques[indice].nb_blesses_legers++;
+                break;
 
-        else if (gravite == 4) {
-            statistiques[indice].nb_blesses_legers++;
+            default:
+                break;
         }
     }
 
