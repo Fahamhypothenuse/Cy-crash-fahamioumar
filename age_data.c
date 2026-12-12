@@ -204,10 +204,15 @@ ChainonAge *chargerAgeData(char *nom_fichier) {
         actualiserStatsAge(p, genre, type_usager);
     }
 
-    printf("Lecture terminee.\n");
+    if (ferror(fichier)) {
+    printf("Erreur pendant la lecture du fichier.\n");
     fclose(fichier);
-    return liste;
+    exit(1);
 }
+
+printf("Lecture terminee.\n");
+fclose(fichier);
+return liste;
 
 
 int effectifAge(ChainonAge *p, int genre, int type_usager) {
