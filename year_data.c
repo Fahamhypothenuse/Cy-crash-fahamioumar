@@ -74,9 +74,7 @@ void menuYearData(StatAnnee tab[NB_ANNEES]) {
 
 void fusion(Accident *tab, int debut, int milieu, int fin) {
 
-    int i = debut;
-    int j = milieu + 1;
-    int k = 0;
+    int i = debut, j = milieu + 1, k = 0;
     Accident *tmp = NULL;
 
     tmp = malloc((fin - debut + 1) * sizeof(Accident));
@@ -138,22 +136,10 @@ void triFusion(Accident *tab, int debut, int fin) {
 int chargerYearData(char *nom_fichier, StatAnnee statistiques[NB_ANNEES]){
     
     FILE *fichier = fopen(nom_fichier, "r");
-    int capacite;
-    int nb;
+    int id_accident, id_vehicule, position, type_usager, gravite, genre, annee_naissance, motif;
+    int capacite, nb, annee, indice, i;
     char ligne[1024];
-    int annee;
-    int id_accident;
-    int id_vehicule;
-    int position;
-    int type_usager;
-    int gravite;
-    int genre;
-    int annee_naissance;
-    int motif;
-    int indice;
-    int i;
-    Accident *accidents = NULL;
-    Accident *tmp = NULL;
+    Accident *accidents = NULL, *tmp = NULL;
 
     if (fichier == NULL) {
         printf("Erreur :  impossible d'ouvrir le fichier.\n");
