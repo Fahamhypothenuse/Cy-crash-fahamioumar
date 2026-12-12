@@ -520,12 +520,18 @@ void afficherAccident(pArbre a) {
         while (p != NULL) {
             printf("\nVictime %d\n", numero);
 
-            if (p->age == -1) {
-                printf("Age : Non renseigne\n");
-            }
-
-            else {
-                printf("Age : %d ans\n", p->age);
+            switch (p->age) {
+                case -1:
+                    printf("Age : Non renseigne\n");
+                    break;
+                
+                case 0:
+                    printf("Age : Moins d'un an\n");
+                    break;
+                
+                default:
+                    printf("Age : %d ans\n", p->age);
+                    break;
             }
 
             printf("Genre : ");

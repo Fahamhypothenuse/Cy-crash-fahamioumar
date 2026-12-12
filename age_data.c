@@ -286,13 +286,20 @@ void afficherPyramide(ChainonAge *liste, int genre, int type_usager) {
         return;
     }
 
-    printf("\n===== PYRAMIDE DES AGES =====\n");
+    printf("\n===== PYRAMIDE DES AGES =====\n\n");
 
     while (liste != NULL) {
 
         effectif = effectifAge(liste, genre, type_usager);
         pourcentage = (effectif * 100.0) / total;
-        printf("%3d ans | ", liste->age);
+        
+        if (liste->age == 0) {
+            printf("Moins d'un an | ");
+        }
+
+        else {
+            printf("%3d ans | ", liste->age);
+        }
 
         for (i = 0 ; i < (int)(pourcentage * 5) ; i++) {
             printf("*");
@@ -327,13 +334,20 @@ void comparerGenres(ChainonAge *liste, int type_usager) {
         return;
     }
 
-    printf("\n===== COMPARAISON DES GENRES =====\n");
+    printf("\n===== COMPARAISON DES GENRES =====\n\n");
 
     while (liste != NULL) {
 
         hommes = effectifAge(liste, 1, type_usager) * 100.0 / total;
         femmes = effectifAge(liste, 2, type_usager) * 100.0 / total;
-        printf("\n%d ans\n", liste->age);
+
+        if (liste->age == 0) {
+            printf("\nMoins d'un an\n");
+        }
+
+        else {
+            printf("\n%d ans\n", liste->age);
+        }
 
         printf("Hommes : ");
         afficherBarre(hommes);
