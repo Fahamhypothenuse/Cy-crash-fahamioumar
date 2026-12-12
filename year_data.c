@@ -23,12 +23,12 @@ void afficherStatsAnnee(StatAnnee tab[NB_ANNEES], int annee) {
 
     int indice;
 
-    if (annee < 2005 || annee > 2024) {
+    if (annee < ANNEE_MIN || annee > ANNEE_MAX) {
         printf("Annee invalide.\n");
         return;
     }
 
-    indice = annee - 2005;
+    indice = annee - ANNEE_MIN;
 
     printf("\nStatistiques pour l'annee %d\n", annee);
     printf("Nombre total d'accidents : %d\n", tab[indice].nb_accidents);
@@ -41,11 +41,11 @@ void afficherStatsAnnee(StatAnnee tab[NB_ANNEES], int annee) {
 
 void menuYearData(StatAnnee tab[NB_ANNEES]) {
 
-    int annee = 2005;
+    int annee = ANNEE_MIN;
 
     while (annee != 0) {
 
-        printf("\n\nQuelle annee voulez-vous regarder ? (2005-2024)\n");
+        printf("\n\nQuelle annee voulez-vous regarder ? (%d-%d)\n", ANNEE_MIN, ANNEE_MAX);
         printf("\nOu bien Saisissez 0 pour quitter le programme.\n");    
 
         if (scanf("%d", &annee) != 1) {
@@ -55,7 +55,7 @@ void menuYearData(StatAnnee tab[NB_ANNEES]) {
         }
 
         else if (annee != 0) {
-            if (annee < 2005 || annee > 2024) {
+            if (annee < ANNEE_MIN || annee > ANNEE_MAX) {
                 while (((annee = getchar()) != '\n') && (annee != EOF)) {}
                 printf("\033[H\033[2J\n\n\n");
                 printf("Erreur : annee invalide.\n");
@@ -138,7 +138,7 @@ int chargerYearData(char *nom_fichier, StatAnnee statistiques[NB_ANNEES]){
     FILE *fichier = NULL;
     int id_accident, id_vehicule, position, type_usager, gravite, genre, annee_naissance, motif;
     int capacite, nb, annee, indice, i;
-    char ligne[1024];
+    char ligne[TAILLE_LIGNE];
     Accident *accidents = NULL, *tmp = NULL;
 
     fichier = fopen(nom_fichier, "r");
@@ -151,7 +151,7 @@ int chargerYearData(char *nom_fichier, StatAnnee statistiques[NB_ANNEES]){
     printf("Fichier ouvert avec succes !\n\nVeuillez patienter.\n");
 
     fgets(ligne, sizeof(ligne), fichier);
-    capacite = 1024;
+    capacite = TAILLE_LIGNE;
     nb = 0;
 
     accidents = malloc(capacite * sizeof(Accident));
@@ -172,13 +172,13 @@ int chargerYearData(char *nom_fichier, StatAnnee statistiques[NB_ANNEES]){
             return 1;
         }
 
-        if (annee < 2005 || annee > 2024) {
+        if (annee < ANNEE_MIN || annee > ANNEE_MAX) {
             printf("Erreur : annee invalide.\n");
             fclose(fichier);
             return 1;
         }
 
-        indice = annee - 2005;
+        indice = annee - ANNEE_MIN;
 
         if (nb == capacite) {
             capacite = capacite * 2;
@@ -223,7 +223,7 @@ int chargerYearData(char *nom_fichier, StatAnnee statistiques[NB_ANNEES]){
         if (i == 0 || accidents[i].annee != accidents[i-1].annee ||
         accidents[i].id_accident != accidents[i-1].id_accident) {
 
-            indice = accidents[i].annee - 2005;
+            indice = accidents[i].annee - ANNEE_MIN;
             statistiques[indice].nb_accidents++;
         }
     }

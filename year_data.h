@@ -2,6 +2,9 @@
 
     #define YEAR_DATA_H
     #define NB_ANNEES 20
+    #define ANNEE_MIN 2005
+    #define ANNEE_MAX 2024
+    #define TAILLE_LIGNE 1024
 
 
 
