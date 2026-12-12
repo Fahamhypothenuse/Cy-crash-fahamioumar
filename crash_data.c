@@ -402,38 +402,41 @@ void afficherGravite(int gravite) {
 
 
 // Affichage du motif du trajet
+
 void afficherMotif(int motif) {
 
     switch (motif) {
         case 1:
             printf("Domicile - Travail");
             break;
-        
+
         case 2:
             printf("Domicile - Ecole");
             break;
-        
+
         case 3:
             printf("Courses");
             break;
-        
+
         case 4:
             printf("Deplacement professionnel");
             break;
-        
+
         case 5:
             printf("Loisirs");
             break;
-        
-        case 6:
-            printf("Autre");
-            break;
-        
+
         default:
-            printf("Non renseigne");
+            if (motif >= 6) {
+                printf("Autre");
+            }
+            else {
+                printf("Non renseigne");
+            }
             break;
     }
 }
+
 
 
 // Affichage du type de victime
