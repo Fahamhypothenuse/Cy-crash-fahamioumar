@@ -213,6 +213,7 @@ ChainonAge *chargerAgeData(char *nom_fichier) {
 printf("Lecture terminee.\n");
 fclose(fichier);
 return liste;
+}
 
 
 int effectifAge(ChainonAge *p, int genre, int type_usager) {
