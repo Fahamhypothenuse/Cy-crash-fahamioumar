@@ -55,8 +55,7 @@ ChainonAge *rechercheAge(ChainonAge *liste, int age) {
 
 ChainonAge *insertionAge(ChainonAge *liste, int age) {
 
-    ChainonAge *p = creationChainonAge(age);
-    ChainonAge *courant = NULL;
+    ChainonAge *p = creationChainonAge(age), *courant = NULL;
 
     if (liste == NULL || age < liste->age) {
         p->suivant = liste;
@@ -127,19 +126,10 @@ void actualiserStatsAge(ChainonAge *p, int genre, int type_usager) {
 ChainonAge *chargerAgeData(char *nom_fichier) {
 
     FILE *fichier = fopen(nom_fichier, "r");
-    ChainonAge *liste = NULL;
-    ChainonAge *p = NULL;
+    ChainonAge *liste = NULL, *p = NULL;
     char ligne[1024];
-    int annee;
-    int id_accident;
-    int id_vehicule;
-    int position;
-    int type_usager;
-    int gravite;
-    int genre;
-    int annee_naissance;
-    int motif;
-    int age;
+    int annee, id_accident, id_vehicule, position, type_usager, gravite, genre, annee_naissance;
+    int motif, age;
 
     if (fichier == NULL) {
         printf("Erreur ouverture du fichier.\n");
@@ -254,10 +244,8 @@ int effectifTotal(ChainonAge *liste, int genre, int type_usager) {
 
 void afficherPyramide(ChainonAge *liste, int genre, int type_usager) {
 
-    int total = effectifTotal(liste, genre, type_usager);
-    int effectif;
+    int total = effectifTotal(liste, genre, type_usager), effectif, i;
     float pourcentage;
-    int i;
 
     if (total == 0) {
         printf("Aucune personne ne correspond aux filtres.\n");
@@ -298,8 +286,7 @@ void afficherBarre(float pourcentage) {
 void comparerGenres(ChainonAge *liste, int type_usager) {
 
     int total = effectifTotal(liste, 1, type_usager) + effectifTotal(liste, 2, type_usager);
-    float hommes;
-    float femmes;
+    float hommes, femmes;
 
     if (total == 0) {
         printf("Aucune personne ne correspond au filtre.\n");
@@ -331,9 +318,7 @@ void comparerUsagers(ChainonAge *liste, int genre) {
 
     int total = effectifTotal(liste, genre, 1) + effectifTotal(liste, genre, 2)
               + effectifTotal(liste, genre, 3);
-    float conducteurs;
-    float passagers;
-    float pietons;
+    float conducteurs, passagers, pietons;
 
     if (total == 0) {
         printf("Aucune personne ne correspond au filtre.\n");
@@ -367,9 +352,7 @@ void comparerUsagers(ChainonAge *liste, int genre) {
 
 void menuAgeData(ChainonAge *liste) {
 
-    int mode = 1;
-    int genre;
-    int type_usager;
+    int mode = 1, genre, type_usager;
 
     while (mode != 0) {
 
