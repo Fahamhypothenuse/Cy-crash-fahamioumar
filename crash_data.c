@@ -257,7 +257,8 @@ Vehicule *rechercheVehicule(Vehicule *liste, int id_vehicule) {
 // Ajout d'un vehicule en debut de liste
 Vehicule *ajouterVehicule(Vehicule *liste, int id_vehicule, int motif) {
 
-    Vehicule *p = creerVehicule(id_vehicule, motif);
+    Vehicule *p = NULL;
+    p = creerVehicule(id_vehicule, motif);
     p->suivant = liste;
     return p;
 }
@@ -266,7 +267,8 @@ Vehicule *ajouterVehicule(Vehicule *liste, int id_vehicule, int motif) {
 // Ajout d'une victime en debut de liste
 Victime *ajouterVictime(Victime *liste, int age, int genre, int gravite, int type) {
 
-    Victime *p = creerVictime(age, genre, gravite, type);
+    Victime *p = NULL;
+    p = creerVictime(age, genre, gravite, type);
     p->suivant = liste;
     return p;
 }
@@ -275,12 +277,14 @@ Victime *ajouterVictime(Victime *liste, int age, int genre, int gravite, int typ
 // Chargement des accidents
 pArbre chargerCrashData(char *nom_fichier) {
 
-    FILE *fichier = fopen(nom_fichier, "r");
+    FILE *fichier = NULL;
     Vehicule *v = NULL;
     pArbre a = NULL, accident = NULL;
     char ligne[1024];
     int annee, id_accident, id_vehicule, position, type, gravite, genre, annee_naissance;
     int motif, age;
+
+    fichier = fopen(nom_fichier, "r");
 
     if (fichier == NULL) {
         printf("Erreur ouverture du fichier.\n");

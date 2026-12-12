@@ -8,9 +8,10 @@
 
 ChainonAge *creationChainonAge(int age) {
 
-    ChainonAge *p = malloc(sizeof(ChainonAge));
+    ChainonAge *p = NULL;
+    p = malloc(sizeof(ChainonAge));
 
-    if(p == NULL) {
+    if (p == NULL) {
         printf("Erreur allocation memoire.\n");
         exit(1);
     }
@@ -55,7 +56,9 @@ ChainonAge *rechercheAge(ChainonAge *liste, int age) {
 
 ChainonAge *insertionAge(ChainonAge *liste, int age) {
 
-    ChainonAge *p = creationChainonAge(age), *courant = NULL;
+    ChainonAge *p = NULL, *courant = NULL;
+
+    p = creationChainonAge(age);
 
     if (liste == NULL || age < liste->age) {
         p->suivant = liste;
@@ -125,11 +128,13 @@ void actualiserStatsAge(ChainonAge *p, int genre, int type_usager) {
 
 ChainonAge *chargerAgeData(char *nom_fichier) {
 
-    FILE *fichier = fopen(nom_fichier, "r");
+    FILE *fichier = NULL;
     ChainonAge *liste = NULL, *p = NULL;
     char ligne[1024];
     int annee, id_accident, id_vehicule, position, type_usager, gravite, genre, annee_naissance;
     int motif, age;
+
+    fichier = fopen(nom_fichier, "r");
 
     if (fichier == NULL) {
         printf("Erreur ouverture du fichier.\n");
@@ -426,7 +431,7 @@ void menuAgeData(ChainonAge *liste) {
 
 void libererListeAge(ChainonAge *liste) {
 
-    ChainonAge *tmp;
+    ChainonAge *tmp = NULL;
     while (liste != NULL) {
         tmp = liste;
         liste = liste->suivant;

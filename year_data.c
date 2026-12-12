@@ -135,11 +135,13 @@ void triFusion(Accident *tab, int debut, int fin) {
 
 int chargerYearData(char *nom_fichier, StatAnnee statistiques[NB_ANNEES]){
     
-    FILE *fichier = fopen(nom_fichier, "r");
+    FILE *fichier = NULL;
     int id_accident, id_vehicule, position, type_usager, gravite, genre, annee_naissance, motif;
     int capacite, nb, annee, indice, i;
     char ligne[1024];
     Accident *accidents = NULL, *tmp = NULL;
+
+    fichier = fopen(nom_fichier, "r");
 
     if (fichier == NULL) {
         printf("Erreur :  impossible d'ouvrir le fichier.\n");

@@ -29,7 +29,7 @@ avec :
 
 - MODE, le mode d'utilisation, YEAR_DATA, AGE_DATA ou CRASH_DATA
 
-- FICHIER, le chemin menant au fichier de données .csv à analyser, ou bien son nom si celui si ce trouve dans le même répertoire que crashTech
+- FICHIER, le chemin entre guillemets menant au fichier de données .csv à analyser, ou bien son nom si celui si ce trouve dans le même répertoire que crashTech
 
 
 exemple : 
