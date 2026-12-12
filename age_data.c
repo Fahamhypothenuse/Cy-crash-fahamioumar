@@ -56,13 +56,14 @@ ChainonAge *rechercheAge(ChainonAge *liste, int age) {
 ChainonAge *insertionAge(ChainonAge *liste, int age) {
 
     ChainonAge *p = creationChainonAge(age);
+    ChainonAge *courant = NULL;
 
     if (liste == NULL || age < liste->age) {
         p->suivant = liste;
         return p;
     }
 
-    ChainonAge *courant = liste;
+    courant = liste;
 
     while (courant->suivant != NULL && courant->suivant->age < age) {
         courant = courant->suivant;
@@ -126,6 +127,19 @@ void actualiserStatsAge(ChainonAge *p, int genre, int type_usager) {
 ChainonAge *chargerAgeData(char *nom_fichier) {
 
     FILE *fichier = fopen(nom_fichier, "r");
+    ChainonAge *liste = NULL;
+    ChainonAge *p = NULL;
+    char ligne[1024];
+    int annee;
+    int id_accident;
+    int id_vehicule;
+    int position;
+    int type_usager;
+    int gravite;
+    int genre;
+    int annee_naissance;
+    int motif;
+    int age;
 
     if (fichier == NULL) {
         printf("Erreur ouverture du fichier.\n");
@@ -133,28 +147,13 @@ ChainonAge *chargerAgeData(char *nom_fichier) {
     }
 
     printf("Fichier ouvert avec succes !\n\nVeuillez patienter.\n");
-
-    ChainonAge *liste = NULL;
-
-    char ligne[1024];
+    
     fgets(ligne, sizeof(ligne), fichier);
 
     while (fgets(ligne, sizeof(ligne), fichier) != NULL) {
 
-        int annee;
-        int id_accident;
-        int id_vehicule;
-        int position;
-        int type_usager;
-        int gravite;
-        int genre;
-        int annee_naissance;
-        int motif;
-
-        if (sscanf(ligne, "%d;%d;%d;%d;%d;%d;%d;%d;%d",
-                  &annee, &id_accident, &id_vehicule,
-                  &position, &type_usager, &gravite,
-                  &genre, &annee_naissance, &motif) != 9) {
+        if (sscanf(ligne, "%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee, &id_accident, &id_vehicule,
+                  &position, &type_usager, &gravite, &genre, &annee_naissance, &motif) != 9) {
 
             printf("Erreur de lecture : %s\n", ligne);
             fclose(fichier);
@@ -171,8 +170,8 @@ ChainonAge *chargerAgeData(char *nom_fichier) {
             exit(1);
         }
 
-        int age = annee - annee_naissance;
-        ChainonAge *p = rechercheAge(liste, age);
+        age = annee - annee_naissance;
+        p = rechercheAge(liste, age);
 
         if (p == NULL) {
             liste = insertionAge(liste, age);
@@ -256,6 +255,9 @@ int effectifTotal(ChainonAge *liste, int genre, int type_usager) {
 void afficherPyramide(ChainonAge *liste, int genre, int type_usager) {
 
     int total = effectifTotal(liste, genre, type_usager);
+    int effectif;
+    float pourcentage;
+    int i;
 
     if (total == 0) {
         printf("Aucune personne ne correspond aux filtres.\n");
@@ -266,11 +268,11 @@ void afficherPyramide(ChainonAge *liste, int genre, int type_usager) {
 
     while (liste != NULL) {
 
-        int effectif = effectifAge(liste, genre, type_usager);
-        float pourcentage = (effectif * 100.0) / total;
+        effectif = effectifAge(liste, genre, type_usager);
+        pourcentage = (effectif * 100.0) / total;
         printf("%3d ans | ", liste->age);
 
-        for (int i = 0 ; i < (int)(pourcentage * 5) ; i++) {
+        for (i = 0 ; i < (int)(pourcentage * 5) ; i++) {
             printf("*");
         }
 
@@ -282,7 +284,9 @@ void afficherPyramide(ChainonAge *liste, int genre, int type_usager) {
 
 void afficherBarre(float pourcentage) {
 
-    for(int i = 0; i < (int)(pourcentage * 5) ; i++) {
+    int i;
+
+    for(i = 0 ; i < (int)(pourcentage * 5) ; i++) {
         printf("*");
     }
 
@@ -294,6 +298,8 @@ void afficherBarre(float pourcentage) {
 void comparerGenres(ChainonAge *liste, int type_usager) {
 
     int total = effectifTotal(liste, 1, type_usager) + effectifTotal(liste, 2, type_usager);
+    float hommes;
+    float femmes;
 
     if (total == 0) {
         printf("Aucune personne ne correspond au filtre.\n");
@@ -304,8 +310,8 @@ void comparerGenres(ChainonAge *liste, int type_usager) {
 
     while (liste != NULL) {
 
-        float hommes = effectifAge(liste, 1, type_usager) * 100.0 / total;
-        float femmes = effectifAge(liste, 2, type_usager) * 100.0 / total;
+        hommes = effectifAge(liste, 1, type_usager) * 100.0 / total;
+        femmes = effectifAge(liste, 2, type_usager) * 100.0 / total;
         printf("\n%d ans\n", liste->age);
 
         printf("Hommes : ");
@@ -323,9 +329,11 @@ void comparerGenres(ChainonAge *liste, int type_usager) {
 // Comparaison des types d'usagers
 void comparerUsagers(ChainonAge *liste, int genre) {
 
-    int total = effectifTotal(liste, genre, 1)
-              + effectifTotal(liste, genre, 2)
+    int total = effectifTotal(liste, genre, 1) + effectifTotal(liste, genre, 2)
               + effectifTotal(liste, genre, 3);
+    float conducteurs;
+    float passagers;
+    float pietons;
 
     if (total == 0) {
         printf("Aucune personne ne correspond au filtre.\n");
@@ -335,9 +343,9 @@ void comparerUsagers(ChainonAge *liste, int genre) {
     printf("\n===== COMPARAISON DES USAGERS =====\n");
 
     while (liste != NULL) {
-        float conducteurs = effectifAge(liste, genre, 1) * 100.0 / total;
-        float passagers = effectifAge(liste, genre, 2) * 100.0 / total;
-        float pietons = effectifAge(liste, genre, 3) * 100.0 / total;
+        conducteurs = effectifAge(liste, genre, 1) * 100.0 / total;
+        passagers = effectifAge(liste, genre, 2) * 100.0 / total;
+        pietons = effectifAge(liste, genre, 3) * 100.0 / total;
 
         printf("\n%d ans\n", liste->age);
 
