@@ -52,7 +52,7 @@ pArbre creerArbre(int annee, int id_accident) {
         exit(1);
     }
 
-    a->elmt = annee * 100000000LL + id_accident;
+    a->elmt = annee * ID_MAX + id_accident;
     a->annee = annee;
     a->id_accident = id_accident;
     a->vehicules = NULL;
@@ -175,7 +175,7 @@ pArbre equilibrerAVL(pArbre a) {
 // Insertion AVL
 pArbre insertionAVL(pArbre a, int annee, int id_accident, int *h) {
 
-    long long e = annee * 100000000LL + id_accident;
+    long long e = annee * ID_MAX + id_accident;
 
     if (a == NULL) {
         *h = 1;
@@ -217,7 +217,7 @@ pArbre insertionAVL(pArbre a, int annee, int id_accident, int *h) {
 // Recherche d'un accident
 pArbre rechercheAccident(pArbre a, int annee, int id_accident) {
 
-    long long e = annee * 100000000LL + id_accident;
+    long long e = annee * ID_MAX + id_accident;
 
     while (a != NULL) {
 
@@ -280,7 +280,7 @@ pArbre chargerCrashData(char *nom_fichier) {
     FILE *fichier = NULL;
     Vehicule *v = NULL;
     pArbre a = NULL, accident = NULL;
-    char ligne[1024];
+    char ligne[TAILLE_LIGNE];
     int annee, id_accident, id_vehicule, position, type, gravite, genre, annee_naissance;
     int motif, age;
 
@@ -305,7 +305,7 @@ pArbre chargerCrashData(char *nom_fichier) {
             exit(1);
         }
 
-        if (annee < 2005 || annee > 2024 || id_accident < 0 || id_accident >= 100000000) {
+        if (annee < ANNEE_MIN || annee > ANNEE_MAX || id_accident < 0 || id_accident >= ID_MAX) {
             printf("Erreur : identifiant ou annee invalide.\n");
             fclose(fichier);
             exit(1);
@@ -541,16 +541,16 @@ void afficherAccident(pArbre a) {
 
 void menuCrashData(pArbre a) {
 
-    int annee = 2005, id_accident;
+    int annee = ANNEE_MIN, id_accident;
     pArbre accident = NULL;
 
     while (annee != 0) {
 
         printf("\n\n\n===== CRASH_DATA =====\n\n");
-        printf("Saisissez l'Annee de l'accident (2005-2024)\n");
+        printf("Saisissez l'Annee de l'accident (%d-%d)\n", ANNEE_MIN, ANNEE_MAX);
         printf("Ou bien 0 pour quitter le programme.\n\n");
 
-        if (scanf("%d", &annee) != 1 || (annee < 2005 && annee != 0) || annee > 2024) {
+        if (scanf("%d", &annee) != 1 || (annee < ANNEE_MIN && annee != 0) || annee > ANNEE_MAX) {
             while (((annee = getchar()) != '\n') && (annee != EOF)) {}
             printf("\033[H\033[2J\n\n\n");
             printf("Erreur : annee invalide.\n");
@@ -559,7 +559,7 @@ void menuCrashData(pArbre a) {
         else if (annee != 0) {
             printf("Identifiant de l'accident : ");
 
-            if (scanf("%d", &id_accident) != 1 || id_accident < 0 || id_accident >= 100000000) {
+            if (scanf("%d", &id_accident) != 1 || id_accident < 0 || id_accident >= ID_MAX) {
                 while (((id_accident = getchar()) != '\n') && (id_accident != EOF)) {}
                 printf("\033[H\033[2J\n\n\n");
                 printf("Erreur : identifiant invalide.\n");

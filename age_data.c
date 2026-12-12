@@ -130,7 +130,7 @@ ChainonAge *chargerAgeData(char *nom_fichier) {
 
     FILE *fichier = NULL;
     ChainonAge *liste = NULL, *p = NULL;
-    char ligne[1024];
+    char ligne[TAILLE_LIGNE];
     int annee, id_accident, id_vehicule, position, type_usager, gravite, genre, annee_naissance;
     int motif, age;
 

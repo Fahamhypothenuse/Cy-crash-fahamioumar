@@ -1,7 +1,10 @@
 #ifndef CRASH_DATA_H
     
     #define CRASH_DATA_H
-
+    #define ANNEE_MIN 2005
+    #define ANNEE_MAX 2024
+    #define ID_MAX 100000000
+    #define TAILLE_LIGNE 1024
 
 
     // STRUCTURES

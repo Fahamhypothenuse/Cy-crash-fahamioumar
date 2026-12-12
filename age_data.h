@@ -1,7 +1,7 @@
 #ifndef AGE_DATA_H
 
     #define AGE_DATA_H
-
+    #define TAILLE_LIGNE 1024
     
 
     // STRUCTURES
