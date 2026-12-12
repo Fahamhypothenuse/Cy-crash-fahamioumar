@@ -7,8 +7,9 @@
 // FONCTIONS
 
 void initialiserStats(StatAnnee tab[NB_ANNEES]) {
+    int i;
 
-    for (int i = 0 ; i < NB_ANNEES ; i++) {
+    for (i = 0 ; i < NB_ANNEES ; i++) {
         tab[i].nb_accidents = 0;
         tab[i].nb_indemnes = 0;
         tab[i].nb_morts = 0;
@@ -20,12 +21,14 @@ void initialiserStats(StatAnnee tab[NB_ANNEES]) {
 
 void afficherStatsAnnee(StatAnnee tab[NB_ANNEES], int annee) {
 
+    int indice;
+
     if (annee < 2005 || annee > 2024) {
         printf("Annee invalide.\n");
         return;
     }
 
-    int indice = annee - 2005;
+    indice = annee - 2005;
 
     printf("\nStatistiques pour l'annee %d\n", annee);
     printf("Nombre total d'accidents : %d\n", tab[indice].nb_accidents);
@@ -120,9 +123,10 @@ void fusion(Accident *tab, int debut, int milieu, int fin) {
 
 
 void triFusion(Accident *tab, int debut, int fin) {
+    int milieu;
 
     if (debut < fin) {
-        int milieu = (debut + fin) / 2;
+        milieu = (debut + fin) / 2;
         triFusion(tab, debut, milieu);
         triFusion(tab, milieu + 1, fin);
         fusion(tab, debut, milieu, fin);
@@ -131,7 +135,22 @@ void triFusion(Accident *tab, int debut, int fin) {
 
 
 int chargerYearData(char *nom_fichier, StatAnnee statistiques[NB_ANNEES]){
+    
     FILE *fichier = fopen(nom_fichier, "r");
+    int capacite;
+    int nb;
+    char ligne[1024];
+    int annee;
+    int id_accident;
+    int id_vehicule;
+    int position;
+    int type_usager;
+    int gravite;
+    int genre;
+    int annee_naissance;
+    int motif;
+    int indice;
+    int i;
 
     if (fichier == NULL) {
         printf("Erreur :  impossible d'ouvrir le fichier.\n");
@@ -139,12 +158,10 @@ int chargerYearData(char *nom_fichier, StatAnnee statistiques[NB_ANNEES]){
     }
 
     printf("Fichier ouvert avec succes !\n\nVeuillez patienter.\n");
-    
-    char ligne[1024];
-    fgets(ligne, sizeof(ligne), fichier);
 
-    int capacite = 1024;
-    int nb = 0;
+    fgets(ligne, sizeof(ligne), fichier);
+    capacite = 1024;
+    nb = 0;
 
     Accident *accidents = malloc(capacite * sizeof(Accident));
     if (accidents == NULL) {
@@ -154,17 +171,7 @@ int chargerYearData(char *nom_fichier, StatAnnee statistiques[NB_ANNEES]){
     }
 
     while (fgets(ligne, sizeof(ligne), fichier) != NULL) {
-        int annee;
-        int id_accident;
-        int id_vehicule;
-        int position;
-        int type_usager;
-        int gravite;
-        int genre;
-        int annee_naissance;
-        int motif;
-
-
+        
         if (sscanf(ligne, "%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee, &id_accident, 
             &id_vehicule, &position, &type_usager, &gravite, &genre, 
             &annee_naissance, &motif) != 9) {
@@ -180,7 +187,7 @@ int chargerYearData(char *nom_fichier, StatAnnee statistiques[NB_ANNEES]){
             return 1;
         }
 
-        int indice = annee - 2005;
+        indice = annee - 2005;
 
         if (nb == capacite) {
             capacite = capacite * 2;
@@ -221,11 +228,11 @@ int chargerYearData(char *nom_fichier, StatAnnee statistiques[NB_ANNEES]){
     fclose(fichier);
     triFusion(accidents, 0, nb - 1);
 
-    for (int i = 0; i < nb; i++) {
+    for (i = 0; i < nb; i++) {
         if (i == 0 || accidents[i].annee != accidents[i-1].annee ||
         accidents[i].id_accident != accidents[i-1].id_accident) {
 
-            int indice = accidents[i].annee - 2005;
+            indice = accidents[i].annee - 2005;
             statistiques[indice].nb_accidents++;
         }
     }
