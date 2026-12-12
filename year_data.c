@@ -60,10 +60,11 @@ void menuYearData(StatAnnee tab[NB_ANNEES]) {
 
         else if (annee != 0) {
             if (annee < ANNEE_MIN || annee > ANNEE_MAX) {
-                while (((annee = getchar()) != '\n') && (annee != EOF)) {
-                    if (annee == EOF) {
-                        return;
-                    }
+                while (((annee = getchar()) != '\n') && (annee != EOF)) {}
+                if (annee == EOF) {
+                    return;
+                }
+
                 }
                 printf("\033[H\033[2J\n\n\n");
                 printf("Erreur : annee invalide.\n");
