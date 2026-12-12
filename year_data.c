@@ -53,7 +53,6 @@ void menuYearData(StatAnnee tab[NB_ANNEES]) {
             if (annee == EOF) {
                 return;
             }
-            }
             printf("\033[H\033[2J\n\n\n");
             printf("Erreur : saisie invalide.\n");
         }
@@ -63,8 +62,6 @@ void menuYearData(StatAnnee tab[NB_ANNEES]) {
                 while (((annee = getchar()) != '\n') && (annee != EOF)) {}
                 if (annee == EOF) {
                     return;
-                }
-
                 }
                 printf("\033[H\033[2J\n\n\n");
                 printf("Erreur : annee invalide.\n");
