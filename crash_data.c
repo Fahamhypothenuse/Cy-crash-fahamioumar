@@ -584,7 +584,6 @@ void menuCrashData(pArbre a) {
                if (id_accident == EOF) {
                    return;
                }
-                }
                 printf("\033[H\033[2J\n\n\n");
                 printf("Erreur : identifiant invalide.\n");
             }
